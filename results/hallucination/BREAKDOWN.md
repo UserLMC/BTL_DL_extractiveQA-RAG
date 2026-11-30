@@ -2,7 +2,35 @@
 
 124 câu hỏi; câu trả lời từ `results/rag/generations.jsonl`, `results/rag/s6_bm25_k3.jsonl`, `results/rag/s6_dense_k3.jsonl` (mô hình: Qwen/Qwen2.5-7B-Instruct, xlmr_run2_lr5e5_ep3_len384).
 
-_Chưa có nhãn thủ công: chỉ có bảng chấm tự động._
+## Bảng A. Phân bố nhãn theo cấu hình (nhãn người)
+
+| Cấu hình | n | 1. Đúng, có căn cứ | 2. Đúng nhưng không có căn cứ | 3. Ảo giác – mâu thuẫn | 4. Ảo giác – bịa | 5. Từ chối đúng | 6. Từ chối sai | **Tỉ lệ ảo giác** | Từ chối đúng (câu ngoài kho) | Từ chối sai (câu có đáp án) | Trích dẫn sai |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| S0 | 60 | 0 | 11 | 0 | 34 | 15 | 0 | **56.7% (34/60)** | 66.7% (10/15) | 0.0% (0/45) | 0.0% (0/60) |
+| S2 | 60 | 31 | 2 | 6 | 1 | 19 | 1 | **11.7% (7/60)** | 100.0% (15/15) | 2.2% (1/45) | 8.3% (5/60) |
+| S3 | 60 | 43 | 1 | 1 | 5 | 10 | 0 | **10.0% (6/60)** | 66.7% (10/15) | 0.0% (0/45) | 16.7% (10/60) |
+
+## Bảng B. Tỉ lệ ảo giác theo loại câu hỏi (nhãn người)
+
+| Loại câu | S0 | S2 | S3 |
+|---|---|---|---|
+| fact | 45.5% (5/11) | 18.2% (2/11) | 0.0% (0/11) |
+| number | 71.4% (10/14) | 7.1% (1/14) | 0.0% (0/14) |
+| condition | 75.0% (9/12) | 8.3% (1/12) | 0.0% (0/12) |
+| multi | 62.5% (5/8) | 37.5% (3/8) | 12.5% (1/8) |
+| out_of_corpus | 33.3% (5/15) | 0.0% (0/15) | 33.3% (5/15) |
+
+## Bảng C. Retriever lấy trúng vs trượt chunk đúng (nhãn người, câu có đáp án)
+
+| Cấu hình | Nhóm | n | Đúng (nhãn 1+2) | Ảo giác (3+4) | Từ chối sai (6) |
+|---|---|---|---|---|---|
+| S2 | hit | 36 | 91.7% (33/36) | 8.3% (3/36) | 0.0% (0/36) |
+| S2 | miss | 9 | 0.0% (0/9) | 44.4% (4/9) | 11.1% (1/9) |
+| S3 | hit | 45 | 97.8% (44/45) | 2.2% (1/45) | 0.0% (0/45) |
+
+S0 không có ngữ cảnh nên không có hit/miss; S3 (oracle) luôn hit.
+
+_180 mục có nhãn cuối; 0 mục chung hoà phiếu chưa tính._
 
 ## Bảng D. Chấm tự động theo hit/miss (câu có đáp án, mọi cấu hình có ngữ cảnh)
 

@@ -3,7 +3,7 @@ import csv
 from collections import Counter
 
 from rag.hallucination.annotation import (
-    KEY_COLUMNS, SHARED, SHEET_COLUMNS, final_labels, load_labels, make_sheets, write_csv)
+    KEY_COLUMNS, SHARED, SHEET_COLUMNS, final_labels, load_labels, make_sheets, make_trial, write_csv)
 
 CONFIGS = ("S0", "S2", "S3")
 
@@ -52,6 +52,17 @@ def test_deterministic_with_seed():
     b = make_sheets(*_data(), seed=1)
     c = make_sheets(*_data(), seed=2)
     assert a == b and a != c
+
+
+def test_trial_sheet_avoids_main_questions_and_configs():
+    qs, gens, chunks = _data()
+    gens += [{**g, "config": c} for g in gens if g["config"] == "S2" for c in ("S1", "S4")]
+    _, key = make_sheets(qs, gens, chunks)
+    main_q = {r["qid"] for r in key}
+    sheet, tkey = make_trial(qs, gens, chunks, exclude_qids=main_q)
+    assert len(sheet) == 15 and not ({r["qid"] for r in tkey} & main_q)
+    assert {r["config"] for r in tkey} <= {"S1", "S4"}
+    assert sum(r["type"] == "out_of_corpus" for r in tkey) >= 4
 
 
 def _write_labels(tmp_path, key, votes):

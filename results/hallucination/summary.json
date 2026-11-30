@@ -1,0 +1,87 @@
+{
+ "models": [
+  "Qwen/Qwen2.5-7B-Instruct",
+  "xlmr_run2_lr5e5_ep3_len384"
+ ],
+ "auto_hit_miss": {
+  "S1": {
+   "hit": {
+    "n": 84,
+    "token_f1": 0.5371,
+    "false_refusal": 0.0
+   },
+   "miss": {
+    "n": 8,
+    "token_f1": 0.1588,
+    "false_refusal": 0.375
+   }
+  },
+  "S2": {
+   "hit": {
+    "n": 80,
+    "token_f1": 0.5265,
+    "false_refusal": 0.025
+   },
+   "miss": {
+    "n": 12,
+    "token_f1": 0.0633,
+    "false_refusal": 0.6667
+   }
+  },
+  "S3": {
+   "hit": {
+    "n": 92,
+    "token_f1": 0.5623,
+    "false_refusal": 0.0
+   }
+  },
+  "S4": {
+   "hit": {
+    "n": 82,
+    "token_f1": 0.5124,
+    "false_refusal": 0.0488
+   },
+   "miss": {
+    "n": 10,
+    "token_f1": 0.0547,
+    "false_refusal": 0.8
+   }
+  },
+  "S5": {
+   "hit": {
+    "n": 80,
+    "token_f1": 0.5361,
+    "false_refusal": 0.0
+   },
+   "miss": {
+    "n": 12,
+    "token_f1": 0.2697,
+    "false_refusal": 0.0
+   }
+  },
+  "S6": {
+   "hit": {
+    "n": 80,
+    "token_f1": 0.2342,
+    "false_refusal": 0.4375
+   },
+   "miss": {
+    "n": 12,
+    "token_f1": 0.0043,
+    "false_refusal": 0.9167
+   }
+  },
+  "S6_bm25": {
+   "hit": {
+    "n": 84,
+    "token_f1": 0.2205,
+    "false_refusal": 0.4524
+   },
+   "miss": {
+    "n": 8,
+    "token_f1": 0.0,
+    "false_refusal": 1.0
+   }
+  }
+ }
+}

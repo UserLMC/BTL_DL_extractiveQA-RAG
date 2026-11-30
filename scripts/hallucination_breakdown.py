@@ -137,7 +137,8 @@ def auto_table(gens, qs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gen", required=True, help="file câu trả lời của generate.py (TV3)")
+    ap.add_argument("--gen", required=True, nargs="+",
+                    help="file câu trả lời: generate.py (TV3), có thể thêm S6 của TV1")
     ap.add_argument("--questions", nargs="+", default=None)
     ap.add_argument("--ann-dir", default=str(ANN_DIR))
     ap.add_argument("--out-dir", default=str(OUT_DIR))
@@ -147,11 +148,18 @@ def main():
     for p in a.questions or sorted(glob.glob(DEFAULT_QUESTIONS)):
         for q in read_jsonl(p):
             qs[q["id"]] = q
-    gens = {(str(r["qid"]), r["config"]): r for r in read_jsonl(a.gen)}
+    gens = {}
+    for path in a.gen:
+        for r in read_jsonl(path):
+            key = (str(r["qid"]), r["config"])
+            if key in gens:
+                raise SystemExit(f"Trùng (qid, config) {key} giữa các file --gen")
+            gens[key] = r
     models = sorted({str(r.get("model_id")) for r in gens.values()})
 
     md = ["# Phân tích ảo giác theo loại câu hỏi và chất lượng truy hồi\n",
-          f"{len(qs)} câu hỏi; câu trả lời từ `{a.gen}` (mô hình: {', '.join(models)}).\n"]
+          f"{len(qs)} câu hỏi; câu trả lời từ {', '.join(f'`{p}`' for p in a.gen)} "
+          f"(mô hình: {', '.join(models)}).\n"]
     summary = {"models": models}
     if (Path(a.ann_dir) / "key.csv").exists():
         labels, problems = load_labels(a.ann_dir)

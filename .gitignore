@@ -21,3 +21,7 @@ wandb/
 
 # Tài liệu tự học cá nhân
 docs/
+
+# Khoá gán nhãn: KHÔNG đẩy lên trước khi cả nhóm gán xong (bỏ dòng này sau 3/12)
+results/hallucination/annotation/key*.csv
+results/hallucination/annotation/labels/

@@ -184,6 +184,31 @@ def make_sheets(questions, gens, chunks, configs=("S0", "S2", "S3"), n_questions
     return sheets, key
 
 
+def make_trial(questions, gens, chunks, exclude_qids=(), configs=("S1", "S4"), n=15, min_ooc=4,
+               seed=2026):
+    """Bảng gán thử (họp CN 29/11): cả nhóm cùng gán rồi bàn để thống nhất hướng dẫn.
+
+    Lấy từ cấu hình KHÔNG có trong bảng chính và câu hỏi KHÔNG có trong bảng chính,
+    để việc bàn trước không làm sai lệch kappa đo trên 30 mục chung.
+    """
+    rng = random.Random(f"{seed}-trial")
+    gen = {(str(r["qid"]), r["config"]): r for r in gens}
+    pool = [q for q in questions if q["id"] not in set(exclude_qids)
+            and all((q["id"], c) in gen for c in configs)]
+    chosen = sample_questions(pool, n, min_ooc, rng)
+    chunk_index = {c["id"]: c for c in chunks}
+    items = []
+    for i, q in enumerate(chosen):
+        items += build_items([q], gens, [configs[i % len(configs)]], chunk_index)
+    rng.shuffle(items)
+    for i, it in enumerate(items, start=1):
+        it["ma_muc"] = f"T{i:02d}"
+        it["nguoi_gan"] = SHARED
+    sheet = [{c: it.get(c, "") for c in SHEET_COLUMNS} for it in items]
+    key = [{c: it[c] for c in KEY_COLUMNS} for it in items]
+    return sheet, key
+
+
 # ------------------------------------------------------------------ đọc nhãn
 def _parse_label(v):
     v = (v or "").strip()
@@ -262,9 +287,34 @@ def main():
     mk.add_argument("--annotators", nargs="+", default=["TV1", "TV2", "TV3"])
     mk.add_argument("--seed", type=int, default=2026)
     mk.add_argument("--out-dir", default=str(ANN_DIR))
+    tr = sub.add_parser("trial", help="bảng gán thử 15 mục (S1, S4; câu ngoài bảng chính)")
+    tr.add_argument("--gen", required=True)
+    tr.add_argument("--questions", nargs="+", default=None)
+    tr.add_argument("--chunks", default="data/corpus/chunks.jsonl")
+    tr.add_argument("--n", type=int, default=15)
+    tr.add_argument("--out-dir", default=str(ANN_DIR))
     ck = sub.add_parser("check", help="kiểm tra nhãn đã gán (thiếu, sai mã, bất đồng)")
     ck.add_argument("--ann-dir", default=str(ANN_DIR))
+    ex = sub.add_parser("export", help="xuất nhãn đã ghép cấu hình cho TV3 (kappa, bảng chính)")
+    ex.add_argument("--ann-dir", default=str(ANN_DIR))
     a = ap.parse_args()
+
+    if a.cmd == "export":
+        labels, problems = load_labels(a.ann_dir)
+        if problems:
+            raise SystemExit(f"Còn {len(problems)} vấn đề, chạy `check` và sửa trước khi xuất")
+        final, ties = final_labels(labels, a.ann_dir)
+        if ties:
+            raise SystemExit(f"Còn {len(ties)} mục chung hoà phiếu: ghi vào labels/final.csv trước: {ties}")
+        out = Path(a.ann_dir)
+        # mọi nhãn của từng người (mục chung có 3 dòng) -> tính Fleiss kappa
+        write_csv(out / "labels_all.csv", ["ma_muc", "qid", "config", "annotator", "shared", "label", "wrong_cite"],
+                  [{**x, "shared": int(x["shared"]), "wrong_cite": int(x["wrong_cite"])} for x in labels])
+        # một nhãn cuối mỗi mục -> bảng chính, so với NLI judge
+        write_csv(out / "labels_final.csv", ["ma_muc", "qid", "config", "label", "wrong_cite"],
+                  [{**x, "wrong_cite": int(x["wrong_cite"])} for x in final])
+        print(f"labels_all.csv: {len(labels)} dòng; labels_final.csv: {len(final)} mục -> {out}")
+        return
 
     if a.cmd == "make":
         questions = []
@@ -282,6 +332,18 @@ def main():
         print("Số mục mỗi người:", {w: len(r) for w, r in sheets.items()},
               f"(trong đó {sum(r['nguoi_gan'] == SHARED for r in key)} mục chung)")
         print(f"Đã ghi vào {out}. KHÔNG gửi key.csv cho người gán.")
+    elif a.cmd == "trial":
+        questions = []
+        for p in a.questions or sorted(glob.glob(DEFAULT_QUESTIONS)):
+            questions += read_jsonl(p)
+        out = Path(a.out_dir)
+        main_key = out / "key.csv"
+        exclude = {r["qid"] for r in read_csv(main_key)} if main_key.exists() else set()
+        sheet, key = make_trial(questions, read_jsonl(a.gen), read_jsonl(a.chunks), exclude, n=a.n)
+        write_csv(out / "sheet_TRIAL.csv", SHEET_COLUMNS, sheet)
+        write_csv(out / "key_trial.csv", KEY_COLUMNS, key)
+        print(f"{len(sheet)} mục thử (loại trừ {len(exclude)} câu của bảng chính); "
+              f"loại câu: {dict(Counter(r['type'] for r in key))}; cấu hình: {dict(Counter(r['config'] for r in key))}")
     else:
         labels, problems = load_labels(a.ann_dir)
         for p in problems:

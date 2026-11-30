@@ -87,12 +87,13 @@ python -m rag.retrieval.export_topk      # -> results/retrieval/retrieval_top10.
 
 ```bash
 # 1. Tạo bảng gán nhãn từ câu trả lời của S0, S2, S3
-python -m rag.hallucination.annotation make --gen outputs/generations.jsonl
+python -m rag.hallucination.annotation make --gen results/rag/generations.jsonl
 # 2. Mỗi người gán nhãn file sheet_<TVx>.csv của mình (nhập vào Google Sheet), tải về dạng CSV
 #    và lưu vào results/hallucination/annotation/labels/<TVx>.csv
 python -m rag.hallucination.annotation check        # nhãn thiếu, mã sai, mục chung hoà phiếu
+python -m rag.hallucination.annotation trial --gen results/rag/generations.jsonl   # 15 mục gán thử (S1, S4), không trùng câu của bảng chính
 # 3. Tỉ lệ ảo giác theo loại câu hỏi, theo hit/miss của retriever; rồi vẽ hình
-python scripts/hallucination_breakdown.py --gen outputs/generations.jsonl
+python scripts/hallucination_breakdown.py --gen results/rag/generations.jsonl results/rag/s6_bm25_k3.jsonl results/rag/s6_dense_k3.jsonl
 python scripts/plot_figures.py                      # -> results/figures/*.pdf
 ```
 

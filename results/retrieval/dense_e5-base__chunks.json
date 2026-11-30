@@ -1,47 +1,1906 @@
 {
  "overall": {
-  "R@1": 0.5897435897435898,
-  "R@3": 0.7564102564102564,
-  "R@5": 0.782051282051282,
-  "R@10": 0.8974358974358975,
-  "MRR@10": 0.7323361823361823,
-  "n": 39
+  "R@1": 0.6775362318840579,
+  "R@3": 0.8188405797101449,
+  "R@5": 0.8460144927536232,
+  "R@10": 0.9329710144927535,
+  "MRR@10": 0.8178226363008972,
+  "n": 92
  },
  "by_type": {
   "condition": {
-   "R@1": 0.8888888888888888,
+   "R@1": 0.9583333333333334,
    "R@3": 1.0,
    "R@5": 1.0,
    "R@10": 1.0,
-   "MRR@10": 0.9259259259259258,
-   "n": 9
+   "MRR@10": 0.9722222222222223,
+   "n": 24
   },
   "fact": {
-   "R@1": 0.3,
-   "R@3": 0.5,
-   "R@5": 0.5,
-   "R@10": 0.7,
-   "MRR@10": 0.42361111111111105,
-   "n": 10
+   "R@1": 0.5,
+   "R@3": 0.6363636363636364,
+   "R@5": 0.6818181818181818,
+   "R@10": 0.8636363636363636,
+   "MRR@10": 0.5956890331890332,
+   "n": 22
   },
   "multi": {
-   "R@1": 0.4,
-   "R@3": 0.7,
-   "R@5": 0.7,
-   "R@10": 0.8,
-   "MRR@10": 0.9,
-   "n": 5
+   "R@1": 0.37254901960784315,
+   "R@3": 0.6666666666666667,
+   "R@5": 0.6960784313725491,
+   "R@10": 0.8137254901960784,
+   "MRR@10": 0.8417366946778712,
+   "n": 17
   },
   "number": {
-   "R@1": 0.6666666666666666,
-   "R@3": 0.8,
-   "R@5": 0.8666666666666667,
+   "R@1": 0.7586206896551724,
+   "R@3": 0.896551724137931,
+   "R@5": 0.9310344827586207,
    "R@10": 1.0,
-   "MRR@10": 0.7661111111111112,
-   "n": 15
+   "MRR@10": 0.8445402298850575,
+   "n": 29
   }
  },
  "per_question": [
+  {
+   "id": "tv1_q01",
+   "type": "fact",
+   "question": "Theo Quy chế đào tạo đại học tại ĐHQGHN, đơn vị nào được phân công giảng dạy các học phần tin học cơ sở?",
+   "gold": [
+    "vnu_3626__p1_d2_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8581
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.858
+    },
+    {
+     "id": "vnu_32__p1_d8_0",
+     "score": 0.8567
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8538
+    },
+    {
+     "id": "vnu_32__p1_d7_0",
+     "score": 0.8523
+    },
+    {
+     "id": "vnu_1011__p0_m5_0",
+     "score": 0.8519
+    },
+    {
+     "id": "vnu_32__p1_d9_0",
+     "score": 0.8517
+    },
+    {
+     "id": "vnu_3626__p1_d2_1",
+     "score": 0.8517
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8501
+    },
+    {
+     "id": "vnu_32__p1_d9_1",
+     "score": 0.8491
+    }
+   ],
+   "first_hit": 8,
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 0.0,
+   "R@10": 1.0,
+   "MRR@10": 0.125
+  },
+  {
+   "id": "tv1_q02",
+   "type": "fact",
+   "question": "Ai là người ký và đóng dấu vào bằng tốt nghiệp đại học đối với sinh viên được đào tạo tại các trường hoặc khoa trực thuộc ĐHQGHN?",
+   "gold": [
+    "vnu_3626__p1_d48_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8664
+    },
+    {
+     "id": "vnu_3626__p1_d21_3",
+     "score": 0.8528
+    },
+    {
+     "id": "vnu_3626__p1_d48_0",
+     "score": 0.8522
+    },
+    {
+     "id": "vnu_3626__p1_d47_2",
+     "score": 0.852
+    },
+    {
+     "id": "vnu_3626__p1_d47_0",
+     "score": 0.8517
+    },
+    {
+     "id": "vnu_32__p1_d4_0",
+     "score": 0.85
+    },
+    {
+     "id": "vnu_32__p1_d37_0",
+     "score": 0.8496
+    },
+    {
+     "id": "vnu_32__p0_d3_0",
+     "score": 0.8483
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8475
+    },
+    {
+     "id": "vnu_32__p1_d3_0",
+     "score": 0.8463
+    }
+   ],
+   "first_hit": 3,
+   "R@1": 0.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 0.3333333333333333
+  },
+  {
+   "id": "tv1_q03",
+   "type": "fact",
+   "question": "Cấu trúc chương trình đào tạo đại học tại ĐHQGHN được sắp xếp theo những khối kiến thức nào?",
+   "gold": [
+    "vnu_3626__p1_d11_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d11_0",
+     "score": 0.8928
+    },
+    {
+     "id": "vnu_32__p1_d7_0",
+     "score": 0.8569
+    },
+    {
+     "id": "vnu_32__p1_d37_0",
+     "score": 0.8534
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8534
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.8525
+    },
+    {
+     "id": "vnu_3626__p1_d14_1",
+     "score": 0.8524
+    },
+    {
+     "id": "vnu_32__p1_d4_0",
+     "score": 0.8523
+    },
+    {
+     "id": "vnu_1011__p0_m4_0",
+     "score": 0.85
+    },
+    {
+     "id": "vnu_32__p1_d8_1",
+     "score": 0.8494
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8493
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q04",
+   "type": "fact",
+   "question": "Trong các đơn vị hỗ trợ đào tạo của ĐHQGHN, đơn vị nào chịu trách nhiệm về công tác y tế và chăm sóc sức khỏe ban đầu cho sinh viên?",
+   "gold": [
+    "vnu_32__p1_d9_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d9_0",
+     "score": 0.9013
+    },
+    {
+     "id": "vnu_32__p1_d9_1",
+     "score": 0.8774
+    },
+    {
+     "id": "vnu_32__p1_d8_1",
+     "score": 0.8747
+    },
+    {
+     "id": "vnu_32__p1_d7_0",
+     "score": 0.8698
+    },
+    {
+     "id": "vnu_32__p1_d8_0",
+     "score": 0.8689
+    },
+    {
+     "id": "vnu_32__p1_d15_2",
+     "score": 0.8666
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8661
+    },
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8622
+    },
+    {
+     "id": "vnu_32__p1_d8_2",
+     "score": 0.8601
+    },
+    {
+     "id": "vnu_32__p1_d14_2",
+     "score": 0.8597
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q05",
+   "type": "fact",
+   "question": "Nếu sinh viên thấy hình thức khen thưởng hoặc kỷ luật chưa thỏa đáng và đã được thủ trưởng đơn vị xem xét trả lời nhưng vẫn chưa hài lòng thì có thể khiếu nại lên cấp nào?",
+   "gold": [
+    "vnu_32__p1_d35_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d35_0",
+     "score": 0.891
+    },
+    {
+     "id": "vnu_32__p1_d28_0",
+     "score": 0.8756
+    },
+    {
+     "id": "vnu_32__p1_d34_1",
+     "score": 0.8626
+    },
+    {
+     "id": "vnu_32__p1_d32_0",
+     "score": 0.8618
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8508
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8484
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.848
+    },
+    {
+     "id": "vnu_3626__p1_d41_1",
+     "score": 0.8463
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8447
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8417
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q06",
+   "type": "fact",
+   "question": "Theo Phụ lục 1 Hướng dẫn tổ chức đào tạo các học phần ngoại ngữ của ĐHQGHN, mã học phần của Tiếng Anh B1 và Tiếng Anh B2 bậc đại học là gì?",
+   "gold": [
+    "vnu_1011__p0_pl0_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8896
+    },
+    {
+     "id": "vnu_1011__p0_m4_0",
+     "score": 0.8821
+    },
+    {
+     "id": "vnu_1011__p0_m5_0",
+     "score": 0.8801
+    },
+    {
+     "id": "vnu_1011__p0_pre_0",
+     "score": 0.877
+    },
+    {
+     "id": "vnu_1011__p0_m2_1",
+     "score": 0.8739
+    },
+    {
+     "id": "vnu_1011__p0_m2_0",
+     "score": 0.8726
+    },
+    {
+     "id": "vnu_1011__p0_pl0_0",
+     "score": 0.8704
+    },
+    {
+     "id": "vnu_3626__p1_d2_1",
+     "score": 0.8645
+    },
+    {
+     "id": "vnu_1011__p0_m2_2",
+     "score": 0.8622
+    },
+    {
+     "id": "vnu_3626__p1_d5_1",
+     "score": 0.8614
+    }
+   ],
+   "first_hit": 7,
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 0.0,
+   "R@10": 1.0,
+   "MRR@10": 0.14285714285714285
+  },
+  {
+   "id": "tv1_q07",
+   "type": "fact",
+   "question": "Những chứng chỉ ngoại ngữ quốc tế khác tiếng Anh nào có 3 kỹ năng (Nghe - Đọc - Viết) vẫn được ĐHQGHN công nhận?",
+   "gold": [
+    "vnu_1011__p0_pl1_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_1011__p0_pl1_1",
+     "score": 0.8775
+    },
+    {
+     "id": "vnu_1011__p0_m3_0",
+     "score": 0.8467
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8371
+    },
+    {
+     "id": "vnu_1011__p0_pl2_0",
+     "score": 0.8331
+    },
+    {
+     "id": "vnu_1011__p0_pl3_0",
+     "score": 0.8292
+    },
+    {
+     "id": "vnu_1011__p0_pl3_2",
+     "score": 0.8282
+    },
+    {
+     "id": "vnu_1011__p0_m1_1",
+     "score": 0.8274
+    },
+    {
+     "id": "vnu_1011__p0_pl1_0",
+     "score": 0.8265
+    },
+    {
+     "id": "vnu_1011__p0_pl3_3",
+     "score": 0.8262
+    },
+    {
+     "id": "vnu_1011__p0_m5_0",
+     "score": 0.8246
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q08",
+   "type": "fact",
+   "question": "Sinh viên đạt kết quả xuất sắc trong kỳ thi tuyển sinh đại học vào Trường Đại học Công nghệ được nhận hình thức khen thưởng gì?",
+   "gold": [
+    "uet_798__p1_d10_0"
+   ],
+   "top": [
+    {
+     "id": "uet_798__p1_d10_0",
+     "score": 0.9097
+    },
+    {
+     "id": "uet_798__p1_d4_0",
+     "score": 0.905
+    },
+    {
+     "id": "uet_798__p1_d3_0",
+     "score": 0.8984
+    },
+    {
+     "id": "uet_798__p1_d2_0",
+     "score": 0.8983
+    },
+    {
+     "id": "uet_798__p1_d7_0",
+     "score": 0.8979
+    },
+    {
+     "id": "uet_798__p1_d6_0",
+     "score": 0.8974
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8972
+    },
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.8971
+    },
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.897
+    },
+    {
+     "id": "uet_798__p1_d1_0",
+     "score": 0.8864
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q09",
+   "type": "number",
+   "question": "Chương trình đào tạo chuẩn tại ĐHQGHN yêu cầu thiết kế tối thiểu bao nhiêu tín chỉ đối với đào tạo cử nhân và đào tạo kỹ sư?",
+   "gold": [
+    "vnu_3626__p1_d14_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d14_0",
+     "score": 0.8714
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8664
+    },
+    {
+     "id": "vnu_3626__p1_d14_1",
+     "score": 0.8638
+    },
+    {
+     "id": "vnu_3626__p1_d17_0",
+     "score": 0.851
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8486
+    },
+    {
+     "id": "vnu_3626__p1_d46_0",
+     "score": 0.8478
+    },
+    {
+     "id": "vnu_3626__p1_d17_1",
+     "score": 0.8468
+    },
+    {
+     "id": "vnu_3626__p1_d5_0",
+     "score": 0.8448
+    },
+    {
+     "id": "vnu_3626__p1_d27_4",
+     "score": 0.8447
+    },
+    {
+     "id": "vnu_1011__p0_pre_0",
+     "score": 0.8441
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q10",
+   "type": "number",
+   "question": "Theo Quy chế đào tạo đại học của ĐHQGHN, mỗi tiết học kéo dài bao nhiêu phút và thời gian nghỉ giữa hai tiết học tối đa là bao nhiêu phút?",
+   "gold": [
+    "vnu_3626__p1_d19_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d19_0",
+     "score": 0.8838
+    },
+    {
+     "id": "vnu_3626__p1_d17_0",
+     "score": 0.8726
+    },
+    {
+     "id": "vnu_3626__p1_d4_0",
+     "score": 0.8665
+    },
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8626
+    },
+    {
+     "id": "vnu_3626__p1_d36_0",
+     "score": 0.862
+    },
+    {
+     "id": "vnu_32__p1_d37_0",
+     "score": 0.8618
+    },
+    {
+     "id": "vnu_3626__p1_d27_1",
+     "score": 0.8602
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.8579
+    },
+    {
+     "id": "vnu_3626__p1_d26_2",
+     "score": 0.8578
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.8574
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q11",
+   "type": "number",
+   "question": "Sinh viên đạt giải Nhất nghiên cứu khoa học cấp ĐHQGHN và giải Nhất cấp đơn vị đào tạo được cộng bao nhiêu điểm thưởng?",
+   "gold": [
+    "vnu_3626__p1_d32_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d32_0",
+     "score": 0.8814
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8606
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8538
+    },
+    {
+     "id": "vnu_3626__p1_d32_1",
+     "score": 0.8529
+    },
+    {
+     "id": "vnu_32__p1_d4_0",
+     "score": 0.8497
+    },
+    {
+     "id": "vnu_3626__p1_d47_1",
+     "score": 0.8459
+    },
+    {
+     "id": "vnu_32__p1_d7_0",
+     "score": 0.8444
+    },
+    {
+     "id": "vnu_3626__p1_d31_0",
+     "score": 0.8434
+    },
+    {
+     "id": "vnu_3626__p1_d33_1",
+     "score": 0.8433
+    },
+    {
+     "id": "vnu_32__p1_d24_1",
+     "score": 0.8418
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q12",
+   "type": "number",
+   "question": "Việc chấm thi và công bố điểm học phần phải được hoàn thành chậm nhất bao nhiêu ngày làm việc kể từ ngày tổ chức thi kết thúc học phần?",
+   "gold": [
+    "vnu_3626__p1_d38_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d38_1",
+     "score": 0.89
+    },
+    {
+     "id": "vnu_3626__p1_d38_0",
+     "score": 0.8533
+    },
+    {
+     "id": "vnu_3626__p1_d39_0",
+     "score": 0.8416
+    },
+    {
+     "id": "vnu_3626__p1_d21_1",
+     "score": 0.8398
+    },
+    {
+     "id": "vnu_3626__p1_d41_1",
+     "score": 0.8379
+    },
+    {
+     "id": "vnu_3626__p1_d37_0",
+     "score": 0.8336
+    },
+    {
+     "id": "vnu_3626__p1_d41_0",
+     "score": 0.8335
+    },
+    {
+     "id": "vnu_3626__p1_d21_2",
+     "score": 0.8325
+    },
+    {
+     "id": "vnu_3626__p1_d38_2",
+     "score": 0.8306
+    },
+    {
+     "id": "vnu_3626__p1_d37_1",
+     "score": 0.8292
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q13",
+   "type": "number",
+   "question": "Nếu sinh viên không tái phạm, quyết định kỷ luật ở mức khiển trách và mức cảnh cáo sẽ đương nhiên chấm dứt hiệu lực sau bao lâu kể từ ngày có quyết định?",
+   "gold": [
+    "vnu_32__p1_d33_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8962
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8757
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8678
+    },
+    {
+     "id": "vnu_32__p1_d31_1",
+     "score": 0.8647
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.8626
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8613
+    },
+    {
+     "id": "vnu_3626__p1_d35_0",
+     "score": 0.8576
+    },
+    {
+     "id": "vnu_32__p1_pl0_5",
+     "score": 0.8565
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8562
+    },
+    {
+     "id": "vnu_32__p1_pl0_3",
+     "score": 0.8554
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q14",
+   "type": "number",
+   "question": "Để đạt chuẩn đầu ra tiếng Anh bậc 3 và bậc 4 theo Khung năng lực ngoại ngữ 6 bậc tại ĐHQGHN, sinh viên cần đạt tối thiểu bao nhiêu điểm IELTS?",
+   "gold": [
+    "vnu_1011__p0_pl1_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_1011__p0_pl1_1",
+     "score": 0.8648
+    },
+    {
+     "id": "vnu_1011__p0_pl1_0",
+     "score": 0.8599
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8596
+    },
+    {
+     "id": "vnu_1011__p0_pre_0",
+     "score": 0.8559
+    },
+    {
+     "id": "vnu_1011__p0_m1_1",
+     "score": 0.8538
+    },
+    {
+     "id": "vnu_1011__p0_m2_0",
+     "score": 0.8495
+    },
+    {
+     "id": "vnu_1011__p0_pl4_0",
+     "score": 0.849
+    },
+    {
+     "id": "vnu_3626__p1_d13_0",
+     "score": 0.8482
+    },
+    {
+     "id": "vnu_1011__p0_pl2_0",
+     "score": 0.8451
+    },
+    {
+     "id": "vnu_1011__p0_m5_0",
+     "score": 0.8444
+    }
+   ],
+   "first_hit": 2,
+   "R@1": 0.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 0.5
+  },
+  {
+   "id": "tv1_q15",
+   "type": "number",
+   "question": "Ở bậc đại học, mỗi lớp học phần ngoại ngữ chung tại ĐHQGHN có quy mô tối thiểu và tối đa là bao nhiêu sinh viên?",
+   "gold": [
+    "vnu_1011__p0_m2_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8708
+    },
+    {
+     "id": "vnu_1011__p0_m2_1",
+     "score": 0.8543
+    },
+    {
+     "id": "vnu_1011__p0_m4_0",
+     "score": 0.8522
+    },
+    {
+     "id": "vnu_1011__p0_pre_0",
+     "score": 0.8519
+    },
+    {
+     "id": "vnu_32__p1_d37_0",
+     "score": 0.8461
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.8457
+    },
+    {
+     "id": "vnu_1011__p0_m5_0",
+     "score": 0.8422
+    },
+    {
+     "id": "vnu_1011__p0_m2_2",
+     "score": 0.8404
+    },
+    {
+     "id": "vnu_3626__p1_d5_0",
+     "score": 0.8403
+    },
+    {
+     "id": "vnu_32__p1_d3_0",
+     "score": 0.8389
+    }
+   ],
+   "first_hit": 2,
+   "R@1": 0.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 0.5
+  },
+  {
+   "id": "tv1_q16",
+   "type": "number",
+   "question": "Tại Trường Đại học Công nghệ, nguồn kinh phí học bổng khuyến khích học tập được bố trí tối thiểu bằng bao nhiêu phần trăm nguồn thu học phí?",
+   "gold": [
+    "uet_1931__p0_d6_0"
+   ],
+   "top": [
+    {
+     "id": "uet_1931__p0_d6_0",
+     "score": 0.9122
+    },
+    {
+     "id": "uet_1931__p0_d2_0",
+     "score": 0.8855
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.8793
+    },
+    {
+     "id": "uet_1931__p0_d5_1",
+     "score": 0.879
+    },
+    {
+     "id": "uet_1931__p0_d7_0",
+     "score": 0.8781
+    },
+    {
+     "id": "uet_1931__p0_pre_0",
+     "score": 0.8746
+    },
+    {
+     "id": "uet_1931__p0_d3_0",
+     "score": 0.8705
+    },
+    {
+     "id": "uet_1931__p0_d1_0",
+     "score": 0.8693
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8656
+    },
+    {
+     "id": "uet_1931__p0_d4_0",
+     "score": 0.8616
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q17",
+   "type": "condition",
+   "question": "Sinh viên muốn rút bớt học phần đã đăng ký (sau khi có danh sách lớp chính thức) cần đáp ứng những điều kiện và thời hạn nào?",
+   "gold": [
+    "vnu_3626__p1_d23_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d23_0",
+     "score": 0.8873
+    },
+    {
+     "id": "vnu_3626__p1_d21_2",
+     "score": 0.8572
+    },
+    {
+     "id": "vnu_3626__p1_d21_0",
+     "score": 0.8527
+    },
+    {
+     "id": "vnu_3626__p1_d17_0",
+     "score": 0.8472
+    },
+    {
+     "id": "vnu_3626__p1_d44_0",
+     "score": 0.8471
+    },
+    {
+     "id": "vnu_3626__p1_d36_0",
+     "score": 0.8449
+    },
+    {
+     "id": "vnu_3626__p1_d44_1",
+     "score": 0.8447
+    },
+    {
+     "id": "vnu_3626__p1_d21_1",
+     "score": 0.8435
+    },
+    {
+     "id": "vnu_3626__p1_d20_1",
+     "score": 0.8432
+    },
+    {
+     "id": "vnu_3626__p1_d38_1",
+     "score": 0.8428
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q18",
+   "type": "condition",
+   "question": "Sinh viên hệ chính quy tại ĐHQGHN cần đáp ứng những điều kiện gì để được đăng ký học cùng lúc hai chương trình đào tạo?",
+   "gold": [
+    "vnu_3626__p1_d26_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d26_0",
+     "score": 0.8728
+    },
+    {
+     "id": "vnu_32__p1_d4_0",
+     "score": 0.8674
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8674
+    },
+    {
+     "id": "vnu_3626__p1_d26_2",
+     "score": 0.8666
+    },
+    {
+     "id": "vnu_32__p1_d4_1",
+     "score": 0.8643
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.8626
+    },
+    {
+     "id": "vnu_3626__p1_d26_1",
+     "score": 0.8561
+    },
+    {
+     "id": "vnu_3626__p1_d17_0",
+     "score": 0.8549
+    },
+    {
+     "id": "vnu_32__p1_d8_1",
+     "score": 0.8547
+    },
+    {
+     "id": "vnu_32__p1_d5_1",
+     "score": 0.8546
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q19",
+   "type": "condition",
+   "question": "Sinh viên đã học từ năm thứ hai trở đi có được xem xét chuyển ngành học tại ĐHQGHN không và điều kiện chuyển ngành áp dụng như thế nào?",
+   "gold": [
+    "vnu_3626__p1_d28_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d28_0",
+     "score": 0.8868
+    },
+    {
+     "id": "vnu_3626__p1_d29_0",
+     "score": 0.8606
+    },
+    {
+     "id": "vnu_32__p1_d4_0",
+     "score": 0.8579
+    },
+    {
+     "id": "vnu_32__p1_d1_0",
+     "score": 0.8553
+    },
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8542
+    },
+    {
+     "id": "vnu_32__p1_d37_0",
+     "score": 0.854
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.8535
+    },
+    {
+     "id": "vnu_32__p1_d8_0",
+     "score": 0.8526
+    },
+    {
+     "id": "vnu_32__p1_pl0_1",
+     "score": 0.8518
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8515
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q20",
+   "type": "condition",
+   "question": "Sinh viên xin nghỉ học tạm thời vì lý do cá nhân cần thỏa mãn điều kiện gì và thời gian nghỉ này có tính vào thời gian tối đa được phép học không?",
+   "gold": [
+    "vnu_3626__p1_d36_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d36_0",
+     "score": 0.8889
+    },
+    {
+     "id": "vnu_3626__p1_d36_1",
+     "score": 0.8614
+    },
+    {
+     "id": "vnu_3626__p1_d44_1",
+     "score": 0.8532
+    },
+    {
+     "id": "vnu_3626__p1_d24_0",
+     "score": 0.849
+    },
+    {
+     "id": "vnu_3626__p1_d24_1",
+     "score": 0.8482
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8419
+    },
+    {
+     "id": "vnu_3626__p1_d17_0",
+     "score": 0.8403
+    },
+    {
+     "id": "vnu_32__p1_pl0_0",
+     "score": 0.8388
+    },
+    {
+     "id": "vnu_3626__p1_d29_0",
+     "score": 0.8381
+    },
+    {
+     "id": "vnu_3626__p1_d23_0",
+     "score": 0.8379
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q21",
+   "type": "condition",
+   "question": "Trong những trường hợp nào sinh viên có kết quả học tập toàn khóa đạt hạng Xuất sắc hoặc Giỏi sẽ bị hạ một hạng tốt nghiệp?",
+   "gold": [
+    "vnu_3626__p1_d47_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d47_1",
+     "score": 0.8834
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8807
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8763
+    },
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.8669
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8655
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8591
+    },
+    {
+     "id": "uet_798__p1_d2_0",
+     "score": 0.8522
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8515
+    },
+    {
+     "id": "uet_798__p1_d7_0",
+     "score": 0.8499
+    },
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.8496
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q22",
+   "type": "condition",
+   "question": "Sinh viên bị xếp loại rèn luyện yếu, kém trong hai học kỳ liên tiếp sẽ bị xử lý ra sao?",
+   "gold": [
+    "vnu_32__p1_d27_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8771
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8636
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8577
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.8453
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8441
+    },
+    {
+     "id": "vnu_32__p1_pl0_0",
+     "score": 0.8433
+    },
+    {
+     "id": "vnu_32__p1_pl0_2",
+     "score": 0.843
+    },
+    {
+     "id": "vnu_3626__p1_d44_0",
+     "score": 0.8421
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8396
+    },
+    {
+     "id": "vnu_32__p1_pl0_1",
+     "score": 0.8391
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q23",
+   "type": "condition",
+   "question": "Sinh viên cần nộp chứng chỉ ngoại ngữ hợp lệ vào thời điểm nào để vừa được công nhận đạt chuẩn đầu ra, vừa được miễn học, miễn thi và chuyển đổi điểm học phần?",
+   "gold": [
+    "vnu_1011__p0_m1_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_1011__p0_m1_1",
+     "score": 0.8807
+    },
+    {
+     "id": "vnu_1011__p0_m3_1",
+     "score": 0.8692
+    },
+    {
+     "id": "vnu_3626__p1_d29_1",
+     "score": 0.8683
+    },
+    {
+     "id": "vnu_1011__p0_m3_2",
+     "score": 0.8593
+    },
+    {
+     "id": "vnu_1011__p0_m3_0",
+     "score": 0.8557
+    },
+    {
+     "id": "vnu_1011__p0_pl1_1",
+     "score": 0.8536
+    },
+    {
+     "id": "vnu_32__p1_pl0_0",
+     "score": 0.8528
+    },
+    {
+     "id": "vnu_3626__p1_d47_2",
+     "score": 0.8464
+    },
+    {
+     "id": "vnu_1011__p0_m1_2",
+     "score": 0.846
+    },
+    {
+     "id": "vnu_1011__p0_m2_2",
+     "score": 0.8453
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q24",
+   "type": "condition",
+   "question": "Tại Trường Đại học Công nghệ, sinh viên cần đáp ứng những điều kiện nào để được trao danh hiệu “Sinh viên có đóng góp cho công tác tập thể”?",
+   "gold": [
+    "uet_798__p1_d6_0"
+   ],
+   "top": [
+    {
+     "id": "uet_798__p1_d6_0",
+     "score": 0.9143
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8917
+    },
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.8851
+    },
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.8819
+    },
+    {
+     "id": "uet_798__p1_d7_0",
+     "score": 0.8783
+    },
+    {
+     "id": "uet_798__p1_d4_0",
+     "score": 0.8758
+    },
+    {
+     "id": "uet_798__p1_d10_0",
+     "score": 0.8725
+    },
+    {
+     "id": "uet_798__p1_d2_0",
+     "score": 0.8725
+    },
+    {
+     "id": "uet_dc2025__p0_pre_0",
+     "score": 0.8687
+    },
+    {
+     "id": "uet_798__p1_d3_0",
+     "score": 0.8665
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q25",
+   "type": "multi",
+   "question": "Để được xét công nhận tốt nghiệp chương trình đào tạo tài năng hoặc chất lượng cao tại ĐHQGHN, sinh viên cần đạt điểm trung bình chung tích lũy và trình độ ngoại ngữ tối thiểu ở mức nào?",
+   "gold": [
+    "vnu_3626__p1_d13_0",
+    "vnu_3626__p1_d46_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d46_0",
+     "score": 0.8883
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8839
+    },
+    {
+     "id": "vnu_3626__p1_d47_1",
+     "score": 0.8693
+    },
+    {
+     "id": "vnu_1011__p0_pl1_1",
+     "score": 0.8666
+    },
+    {
+     "id": "vnu_3626__p1_d39_1",
+     "score": 0.8663
+    },
+    {
+     "id": "vnu_1011__p0_m3_0",
+     "score": 0.8662
+    },
+    {
+     "id": "vnu_1011__p0_m1_1",
+     "score": 0.866
+    },
+    {
+     "id": "vnu_32__p1_d24_1",
+     "score": 0.8658
+    },
+    {
+     "id": "vnu_3626__p1_d27_4",
+     "score": 0.8635
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8634
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 0.5,
+   "R@5": 0.5,
+   "R@10": 0.5,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q26",
+   "type": "multi",
+   "question": "Sinh viên hệ đào tạo chính quy bậc cử nhân tại ĐHQGHN có thời gian tối đa bao nhiêu học kỳ chính để hoàn thành khóa học và sẽ bị xử lý học vụ như thế nào nếu vượt quá thời gian này?",
+   "gold": [
+    "vnu_3626__p1_d17_0",
+    "vnu_3626__p1_d44_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d17_0",
+     "score": 0.8764
+    },
+    {
+     "id": "vnu_32__p1_pl0_0",
+     "score": 0.8678
+    },
+    {
+     "id": "vnu_32__p1_pl0_1",
+     "score": 0.8675
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.8629
+    },
+    {
+     "id": "vnu_32__p1_pl0_3",
+     "score": 0.8625
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8614
+    },
+    {
+     "id": "vnu_32__p1_pl0_5",
+     "score": 0.8606
+    },
+    {
+     "id": "vnu_32__p1_pl0_2",
+     "score": 0.8599
+    },
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8596
+    },
+    {
+     "id": "vnu_32__p1_d1_0",
+     "score": 0.8589
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 0.5,
+   "R@5": 0.5,
+   "R@10": 0.5,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q27",
+   "type": "multi",
+   "question": "Sinh viên nghỉ học tạm thời muốn quay lại học tiếp phải nộp đơn chậm nhất vào lúc nào, và nếu hết hạn nghỉ mà không có đơn xin học trở lại sẽ bị xử lý thế nào?",
+   "gold": [
+    "vnu_3626__p1_d36_0",
+    "vnu_3626__p1_d36_1",
+    "vnu_3626__p1_d44_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d44_1",
+     "score": 0.85
+    },
+    {
+     "id": "vnu_3626__p1_d36_0",
+     "score": 0.8456
+    },
+    {
+     "id": "vnu_32__p1_pl0_0",
+     "score": 0.8445
+    },
+    {
+     "id": "vnu_32__p1_pl0_1",
+     "score": 0.8399
+    },
+    {
+     "id": "vnu_3626__p1_d38_1",
+     "score": 0.8371
+    },
+    {
+     "id": "vnu_32__p1_pl0_2",
+     "score": 0.8366
+    },
+    {
+     "id": "vnu_3626__p1_d23_0",
+     "score": 0.836
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.8336
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.833
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8308
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q28",
+   "type": "multi",
+   "question": "Kết quả các học phần điều kiện (GDTC, GDQPAN, kỹ năng bổ trợ) có được tính vào điểm trung bình chung tích lũy không, và nếu sinh viên hết thời gian học tối đa mà chưa hoàn thành các học phần này thì được phép hoàn thiện trong thời hạn bao lâu?",
+   "gold": [
+    "vnu_3626__p1_d47_2",
+    "vnu_3626__p1_d5_0",
+    "vnu_3626__p1_d5_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d38_1",
+     "score": 0.8644
+    },
+    {
+     "id": "vnu_3626__p1_d38_2",
+     "score": 0.8602
+    },
+    {
+     "id": "vnu_3626__p1_d5_0",
+     "score": 0.8577
+    },
+    {
+     "id": "vnu_3626__p1_d21_2",
+     "score": 0.8572
+    },
+    {
+     "id": "vnu_3626__p1_d44_0",
+     "score": 0.8536
+    },
+    {
+     "id": "uet_1931__p0_d7_0",
+     "score": 0.8522
+    },
+    {
+     "id": "vnu_3626__p1_d42_0",
+     "score": 0.8505
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.85
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.8493
+    },
+    {
+     "id": "vnu_3626__p1_d47_1",
+     "score": 0.8491
+    }
+   ],
+   "first_hit": 3,
+   "R@1": 0.0,
+   "R@3": 0.5,
+   "R@5": 0.5,
+   "R@10": 0.5,
+   "MRR@10": 0.3333333333333333
+  },
+  {
+   "id": "tv1_q29",
+   "type": "multi",
+   "question": "Tại Trường Đại học Công nghệ, để đủ tiêu chuẩn điểm xét học bổng khuyến khích học tập loại Xuất sắc, sinh viên cần đạt mức điểm trung bình chung học kỳ và điểm rèn luyện cụ thể từ bao nhiêu đến bao nhiêu?",
+   "gold": [
+    "uet_1931__p0_d5_0",
+    "vnu_32__p1_d25_0",
+    "vnu_3626__p1_d45_0"
+   ],
+   "top": [
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.9126
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8983
+    },
+    {
+     "id": "uet_1931__p0_d7_0",
+     "score": 0.8958
+    },
+    {
+     "id": "uet_1931__p0_d5_1",
+     "score": 0.8885
+    },
+    {
+     "id": "uet_1931__p0_d3_0",
+     "score": 0.8839
+    },
+    {
+     "id": "uet_1931__p0_d4_0",
+     "score": 0.8835
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8808
+    },
+    {
+     "id": "uet_1931__p0_d1_0",
+     "score": 0.8799
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8783
+    },
+    {
+     "id": "uet_798__p1_d6_0",
+     "score": 0.8778
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.3333333333333333,
+   "R@3": 0.3333333333333333,
+   "R@5": 0.3333333333333333,
+   "R@10": 0.3333333333333333,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q30",
+   "type": "multi",
+   "question": "Tại Trường Đại học Công nghệ, một sinh viên hoàn thành 16 tín chỉ trong học kỳ, đạt học lực Xuất sắc nhưng điểm rèn luyện loại Tốt thì có đáp ứng yêu cầu tín chỉ tối thiểu để xét học bổng khuyến khích học tập không và nếu được cấp sẽ thuộc loại học bổng nào?",
+   "gold": [
+    "uet_1931__p0_d7_0",
+    "uet_1931__p0_d8_0"
+   ],
+   "top": [
+    {
+     "id": "uet_1931__p0_d7_0",
+     "score": 0.8916
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8913
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.8856
+    },
+    {
+     "id": "uet_1931__p0_d4_0",
+     "score": 0.8834
+    },
+    {
+     "id": "uet_1931__p0_d3_0",
+     "score": 0.8811
+    },
+    {
+     "id": "uet_1931__p0_d5_1",
+     "score": 0.8803
+    },
+    {
+     "id": "uet_1931__p0_d1_0",
+     "score": 0.8782
+    },
+    {
+     "id": "uet_1931__p0_d6_0",
+     "score": 0.8778
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8774
+    },
+    {
+     "id": "uet_1931__p0_d2_0",
+     "score": 0.8761
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q31",
+   "type": "multi",
+   "question": "Sinh viên chương trình đào tạo chất lượng cao tại ĐHQGHN phải tích lũy những học phần ngoại ngữ chung bắt buộc nào với tổng bao nhiêu tín chỉ và phải hoàn thành trong bao nhiêu năm đầu?",
+   "gold": [
+    "vnu_1011__p0_m1_0",
+    "vnu_1011__p0_m2_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.904
+    },
+    {
+     "id": "vnu_1011__p0_m2_1",
+     "score": 0.8738
+    },
+    {
+     "id": "vnu_3626__p1_d5_0",
+     "score": 0.8705
+    },
+    {
+     "id": "vnu_1011__p0_m4_0",
+     "score": 0.8692
+    },
+    {
+     "id": "vnu_1011__p0_m2_0",
+     "score": 0.867
+    },
+    {
+     "id": "vnu_1011__p0_m1_1",
+     "score": 0.8646
+    },
+    {
+     "id": "vnu_1011__p0_m3_0",
+     "score": 0.8643
+    },
+    {
+     "id": "vnu_1011__p0_m5_0",
+     "score": 0.8624
+    },
+    {
+     "id": "vnu_32__p1_d5_0",
+     "score": 0.8618
+    },
+    {
+     "id": "vnu_1011__p0_pre_0",
+     "score": 0.8608
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 0.5,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q32",
+   "type": "multi",
+   "question": "Tại Trường Đại học Công nghệ, một tập thể lớp cần đáp ứng đầy đủ những tiêu chuẩn gì để đạt danh hiệu “Tập thể Xuất sắc” và được nhận hình thức khen thưởng nào?",
+   "gold": [
+    "uet_798__p1_d8_0",
+    "uet_798__p1_d9_0"
+   ],
+   "top": [
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.9081
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.9065
+    },
+    {
+     "id": "uet_798__p1_d4_0",
+     "score": 0.8845
+    },
+    {
+     "id": "uet_798__p1_d6_0",
+     "score": 0.8843
+    },
+    {
+     "id": "uet_798__p1_d7_0",
+     "score": 0.8787
+    },
+    {
+     "id": "uet_798__p1_d3_0",
+     "score": 0.8781
+    },
+    {
+     "id": "uet_798__p1_d10_0",
+     "score": 0.8751
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8731
+    },
+    {
+     "id": "uet_798__p1_d2_0",
+     "score": 0.873
+    },
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.8728
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv1_q38",
+   "type": "condition",
+   "question": "Theo Phụ lục kèm theo Quyết định điều chỉnh, bổ sung năm 2025 của Trường Đại học Công nghệ, tiêu chí mới xét danh hiệu “Thủ khoa ngành học” quy định điểm rèn luyện tối thiểu là bao nhiêu?",
+   "gold": [
+    "uet_dc2025__p0_pl0_0"
+   ],
+   "top": [
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8786
+    },
+    {
+     "id": "uet_798__p1_d3_0",
+     "score": 0.866
+    },
+    {
+     "id": "uet_dc2025__p0_d1_0",
+     "score": 0.8654
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8615
+    },
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.8609
+    },
+    {
+     "id": "uet_dc2025__p0_pre_0",
+     "score": 0.8585
+    },
+    {
+     "id": "uet_798__p1_d11_0",
+     "score": 0.857
+    },
+    {
+     "id": "uet_798__p1_d10_0",
+     "score": 0.8565
+    },
+    {
+     "id": "uet_dc2025__p0_d2_0",
+     "score": 0.856
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8537
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
   {
    "id": "tv2_001",
    "type": "fact",
@@ -52,15 +1911,15 @@
    "top": [
     {
      "id": "uet_1931__p0_d6_0",
-     "score": 0.8928
+     "score": 0.8931
     },
     {
      "id": "uet_1931__p0_d2_0",
-     "score": 0.891
+     "score": 0.8913
     },
     {
      "id": "uet_1931__p0_pre_0",
-     "score": 0.8802
+     "score": 0.8805
     },
     {
      "id": "uet_1931__p0_d3_0",
@@ -68,27 +1927,27 @@
     },
     {
      "id": "uet_1931__p0_d5_1",
-     "score": 0.8772
+     "score": 0.8775
     },
     {
      "id": "uet_1931__p0_d5_0",
-     "score": 0.8744
+     "score": 0.8747
     },
     {
      "id": "uet_1931__p0_d4_0",
-     "score": 0.8736
+     "score": 0.8739
     },
     {
      "id": "uet_1931__p0_d1_0",
-     "score": 0.873
+     "score": 0.8735
     },
     {
      "id": "uet_1931__p0_d7_0",
-     "score": 0.871
+     "score": 0.8713
     },
     {
      "id": "uet_1931__p0_d8_0",
-     "score": 0.8654
+     "score": 0.8657
     }
    ],
    "first_hit": 2,
@@ -108,43 +1967,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d5_0",
-     "score": 0.827
+     "score": 0.8268
     },
     {
      "id": "vnu_3626__p1_d38_0",
-     "score": 0.807
+     "score": 0.8068
     },
     {
      "id": "vnu_3626__p1_d37_0",
-     "score": 0.8057
+     "score": 0.8056
     },
     {
      "id": "vnu_3626__p1_d20_0",
-     "score": 0.805
+     "score": 0.8049
     },
     {
      "id": "vnu_3626__p1_d5_1",
-     "score": 0.8049
+     "score": 0.8048
     },
     {
      "id": "vnu_3626__p1_d21_0",
-     "score": 0.8049
+     "score": 0.8047
     },
     {
      "id": "vnu_3626__p1_d38_2",
-     "score": 0.8036
+     "score": 0.8034
     },
     {
      "id": "vnu_1011__p0_m1_2",
-     "score": 0.8011
+     "score": 0.801
     },
     {
      "id": "vnu_3626__p1_d20_1",
-     "score": 0.8002
+     "score": 0.8
     },
     {
      "id": "vnu_3626__p1_d37_1",
-     "score": 0.799
+     "score": 0.7988
     }
    ],
    "first_hit": 1,
@@ -244,12 +2103,12 @@
      "score": 0.8414
     },
     {
-     "id": "vnu_3626__p1_d43_1",
-     "score": 0.8406
-    },
-    {
      "id": "vnu_3626__p1_d5_0",
      "score": 0.8404
+    },
+    {
+     "id": "vnu_3626__p1_d43_1",
+     "score": 0.8403
     },
     {
      "id": "vnu_3626__p1_d37_0",
@@ -260,12 +2119,12 @@
      "score": 0.8361
     }
    ],
-   "first_hit": 8,
+   "first_hit": 7,
    "R@1": 0.0,
    "R@3": 0.0,
    "R@5": 0.0,
    "R@10": 1.0,
-   "MRR@10": 0.125
+   "MRR@10": 0.14285714285714285
   },
   {
    "id": "tv2_005",
@@ -361,7 +2220,7 @@
     },
     {
      "id": "vnu_3626__p1_d43_1",
-     "score": 0.8135
+     "score": 0.8133
     },
     {
      "id": "uet_1931__p0_d5_0",
@@ -501,43 +2360,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d5_1",
-     "score": 0.8339
+     "score": 0.834
     },
     {
      "id": "vnu_1011__p0_m2_0",
-     "score": 0.8198
+     "score": 0.82
     },
     {
      "id": "vnu_3626__p1_d21_3",
-     "score": 0.8187
+     "score": 0.8189
     },
     {
      "id": "vnu_3626__p1_d20_0",
-     "score": 0.8173
+     "score": 0.8175
     },
     {
      "id": "vnu_3626__p1_d38_1",
-     "score": 0.817
+     "score": 0.8171
     },
     {
      "id": "vnu_3626__p1_d33_0",
-     "score": 0.8165
+     "score": 0.8167
     },
     {
      "id": "vnu_3626__p1_d5_2",
-     "score": 0.8144
+     "score": 0.8146
     },
     {
      "id": "vnu_3626__p1_d21_1",
-     "score": 0.814
+     "score": 0.8141
     },
     {
      "id": "vnu_3626__p1_d38_0",
-     "score": 0.8135
+     "score": 0.8136
     },
     {
      "id": "vnu_1011__p0_m2_2",
-     "score": 0.8101
+     "score": 0.8103
     }
    ],
    "first_hit": 1,
@@ -557,7 +2416,7 @@
    "top": [
     {
      "id": "vnu_32__p1_d4_0",
-     "score": 0.8643
+     "score": 0.8642
     },
     {
      "id": "vnu_3626__p1_d24_1",
@@ -565,11 +2424,11 @@
     },
     {
      "id": "vnu_32__p1_d5_0",
-     "score": 0.8581
+     "score": 0.8582
     },
     {
      "id": "vnu_32__p1_d2_0",
-     "score": 0.8557
+     "score": 0.8555
     },
     {
      "id": "vnu_32__p1_d4_1",
@@ -677,7 +2536,7 @@
     },
     {
      "id": "vnu_3626__p1_d38_1",
-     "score": 0.8332
+     "score": 0.8331
     },
     {
      "id": "vnu_3626__p1_d19_0",
@@ -701,7 +2560,7 @@
     },
     {
      "id": "vnu_32__p1_d21_0",
-     "score": 0.8215
+     "score": 0.8218
     },
     {
      "id": "vnu_32__p1_d14_0",
@@ -725,7 +2584,7 @@
    "top": [
     {
      "id": "vnu_3626__p1_d4_0",
-     "score": 0.8415
+     "score": 0.8414
     },
     {
      "id": "vnu_3626__p1_d19_0",
@@ -733,35 +2592,35 @@
     },
     {
      "id": "vnu_3626__p1_d16_0",
-     "score": 0.8171
+     "score": 0.817
     },
     {
      "id": "vnu_3626__p1_d38_1",
-     "score": 0.8129
+     "score": 0.8128
     },
     {
      "id": "vnu_3626__p1_d27_1",
-     "score": 0.8127
+     "score": 0.8125
     },
     {
      "id": "vnu_3626__p1_d38_0",
-     "score": 0.8108
-    },
-    {
-     "id": "vnu_3626__p1_d5_0",
      "score": 0.8106
     },
     {
+     "id": "vnu_3626__p1_d5_0",
+     "score": 0.8105
+    },
+    {
      "id": "vnu_3626__p1_d17_0",
-     "score": 0.8104
+     "score": 0.8102
     },
     {
      "id": "vnu_1011__p0_pl3_0",
-     "score": 0.8083
+     "score": 0.8082
     },
     {
      "id": "vnu_1011__p0_pl3_1",
-     "score": 0.8057
+     "score": 0.8056
     }
    ],
    "first_hit": 2,
@@ -837,43 +2696,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d17_0",
-     "score": 0.8525
+     "score": 0.8526
     },
     {
      "id": "vnu_3626__p1_d36_0",
-     "score": 0.8474
+     "score": 0.8475
     },
     {
      "id": "vnu_3626__p1_d36_1",
-     "score": 0.8428
+     "score": 0.8429
     },
     {
      "id": "vnu_3626__p1_d26_1",
-     "score": 0.8335
+     "score": 0.8337
     },
     {
      "id": "vnu_32__p1_d14_0",
-     "score": 0.8333
-    },
-    {
-     "id": "vnu_3626__p1_d35_2",
-     "score": 0.8327
+     "score": 0.8334
     },
     {
      "id": "vnu_3626__p1_d44_1",
-     "score": 0.8327
+     "score": 0.8328
+    },
+    {
+     "id": "vnu_3626__p1_d35_2",
+     "score": 0.8328
     },
     {
      "id": "vnu_3626__p1_d33_1",
-     "score": 0.8323
+     "score": 0.8324
     },
     {
      "id": "vnu_3626__p1_d38_1",
-     "score": 0.8317
+     "score": 0.8318
     },
     {
      "id": "vnu_32__p1_d31_0",
-     "score": 0.8316
+     "score": 0.8317
     }
    ],
    "first_hit": 1,
@@ -893,43 +2752,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d39_0",
-     "score": 0.854
+     "score": 0.8544
     },
     {
      "id": "vnu_3626__p1_d39_1",
-     "score": 0.8514
+     "score": 0.8518
     },
     {
      "id": "vnu_3626__p1_d4_0",
-     "score": 0.8451
+     "score": 0.8455
     },
     {
      "id": "vnu_3626__p1_d47_1",
-     "score": 0.8449
+     "score": 0.8453
     },
     {
      "id": "vnu_3626__p1_d21_3",
-     "score": 0.8437
+     "score": 0.8441
     },
     {
      "id": "vnu_3626__p1_d5_0",
-     "score": 0.841
+     "score": 0.8414
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8363
     },
     {
      "id": "vnu_3626__p1_d47_0",
-     "score": 0.8356
+     "score": 0.836
     },
     {
      "id": "vnu_3626__p1_d46_0",
-     "score": 0.8354
+     "score": 0.8358
     },
     {
      "id": "vnu_3626__p1_d22_1",
-     "score": 0.8351
-    },
-    {
-     "id": "vnu_3626__p1_d47_2",
-     "score": 0.8326
+     "score": 0.8355
     }
    ],
    "first_hit": 6,
@@ -949,43 +2808,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d5_0",
-     "score": 0.8335
+     "score": 0.8337
     },
     {
      "id": "vnu_3626__p1_d43_0",
-     "score": 0.8253
+     "score": 0.8254
     },
     {
      "id": "vnu_3626__p1_d41_0",
-     "score": 0.8235
+     "score": 0.8236
     },
     {
      "id": "vnu_3626__p1_d4_0",
-     "score": 0.8219
+     "score": 0.822
     },
     {
      "id": "vnu_3626__p1_d21_0",
-     "score": 0.8205
+     "score": 0.8206
     },
     {
      "id": "vnu_3626__p1_d42_0",
-     "score": 0.8166
+     "score": 0.8168
     },
     {
      "id": "vnu_3626__p1_d44_0",
-     "score": 0.8153
+     "score": 0.8155
     },
     {
      "id": "vnu_3626__p1_d23_0",
-     "score": 0.8137
+     "score": 0.8138
     },
     {
      "id": "vnu_3626__p1_d17_1",
-     "score": 0.8122
+     "score": 0.8123
     },
     {
      "id": "vnu_1011__p0_m1_0",
-     "score": 0.8108
+     "score": 0.811
     }
    ],
    "first_hit": 1,
@@ -1005,43 +2864,43 @@
    "top": [
     {
      "id": "vnu_1011__p0_m2_1",
-     "score": 0.8294
+     "score": 0.8292
     },
     {
      "id": "vnu_1011__p0_pl3_0",
-     "score": 0.8284
+     "score": 0.8282
     },
     {
      "id": "vnu_1011__p0_pre_0",
-     "score": 0.8254
-    },
-    {
-     "id": "vnu_1011__p0_pl2_0",
-     "score": 0.8254
+     "score": 0.8252
     },
     {
      "id": "vnu_1011__p0_pl1_0",
-     "score": 0.8254
+     "score": 0.8252
+    },
+    {
+     "id": "vnu_1011__p0_pl2_0",
+     "score": 0.8251
     },
     {
      "id": "vnu_3626__p1_d29_1",
-     "score": 0.8243
+     "score": 0.824
     },
     {
      "id": "vnu_3626__p1_d39_1",
-     "score": 0.8227
+     "score": 0.8225
     },
     {
      "id": "vnu_1011__p0_pl3_1",
-     "score": 0.8216
-    },
-    {
-     "id": "vnu_1011__p0_pl3_2",
      "score": 0.8213
     },
     {
-     "id": "vnu_1011__p0_pl3_3",
+     "id": "vnu_1011__p0_pl3_2",
      "score": 0.8211
+    },
+    {
+     "id": "vnu_1011__p0_pl3_3",
+     "score": 0.8208
     }
    ],
    "first_hit": 1,
@@ -1093,7 +2952,7 @@
     },
     {
      "id": "uet_1931__p0_d1_0",
-     "score": 0.8399
+     "score": 0.8401
     },
     {
      "id": "uet_1931__p0_d8_0",
@@ -1117,43 +2976,43 @@
    "top": [
     {
      "id": "uet_1931__p0_d7_0",
-     "score": 0.8769
+     "score": 0.877
     },
     {
      "id": "uet_1931__p0_d5_0",
-     "score": 0.8666
+     "score": 0.8667
     },
     {
      "id": "uet_1931__p0_d5_1",
-     "score": 0.8654
+     "score": 0.8655
     },
     {
      "id": "uet_1931__p0_d8_0",
-     "score": 0.8609
+     "score": 0.861
     },
     {
      "id": "uet_1931__p0_d2_0",
-     "score": 0.8534
+     "score": 0.8535
     },
     {
      "id": "uet_1931__p0_d4_0",
-     "score": 0.8531
+     "score": 0.8533
     },
     {
      "id": "uet_1931__p0_d6_0",
-     "score": 0.8508
+     "score": 0.8509
     },
     {
      "id": "uet_1931__p0_d10_0",
-     "score": 0.8478
+     "score": 0.8479
     },
     {
      "id": "uet_1931__p0_d1_0",
-     "score": 0.8464
+     "score": 0.8467
     },
     {
      "id": "uet_1931__p0_d9_0",
-     "score": 0.8457
+     "score": 0.8458
     }
    ],
    "first_hit": 1,
@@ -1177,7 +3036,7 @@
     },
     {
      "id": "uet_1931__p0_d5_0",
-     "score": 0.8615
+     "score": 0.8616
     },
     {
      "id": "uet_1931__p0_d7_0",
@@ -1189,7 +3048,7 @@
     },
     {
      "id": "uet_1931__p0_d5_1",
-     "score": 0.853
+     "score": 0.8531
     },
     {
      "id": "uet_1931__p0_d8_0",
@@ -1197,19 +3056,19 @@
     },
     {
      "id": "uet_1931__p0_pre_0",
-     "score": 0.843
+     "score": 0.8431
     },
     {
      "id": "uet_1931__p0_d4_0",
-     "score": 0.8379
+     "score": 0.838
     },
     {
      "id": "uet_1931__p0_d1_0",
-     "score": 0.8364
+     "score": 0.8367
     },
     {
      "id": "uet_1931__p0_d9_0",
-     "score": 0.8334
+     "score": 0.8335
     }
    ],
    "first_hit": 1,
@@ -1233,15 +3092,15 @@
     },
     {
      "id": "vnu_1011__p0_pl1_1",
-     "score": 0.8584
+     "score": 0.8583
     },
     {
      "id": "vnu_3626__p1_d29_1",
-     "score": 0.8476
+     "score": 0.8475
     },
     {
      "id": "vnu_1011__p0_m1_0",
-     "score": 0.8448
+     "score": 0.8447
     },
     {
      "id": "vnu_1011__p0_m3_0",
@@ -1253,7 +3112,7 @@
     },
     {
      "id": "vnu_1011__p0_pl3_3",
-     "score": 0.8422
+     "score": 0.8421
     },
     {
      "id": "vnu_1011__p0_m1_2",
@@ -1261,7 +3120,7 @@
     },
     {
      "id": "vnu_1011__p0_pl4_0",
-     "score": 0.8369
+     "score": 0.8368
     },
     {
      "id": "vnu_1011__p0_pl2_0",
@@ -1398,23 +3257,23 @@
    "top": [
     {
      "id": "vnu_3626__p1_d21_0",
-     "score": 0.8619
+     "score": 0.8618
     },
     {
      "id": "vnu_3626__p1_d44_0",
-     "score": 0.8554
+     "score": 0.8553
     },
     {
      "id": "vnu_3626__p1_d21_2",
-     "score": 0.8545
+     "score": 0.8544
     },
     {
      "id": "vnu_3626__p1_d21_1",
-     "score": 0.8476
+     "score": 0.8475
     },
     {
      "id": "vnu_3626__p1_d45_0",
-     "score": 0.8468
+     "score": 0.8467
     },
     {
      "id": "vnu_3626__p1_d41_0",
@@ -1422,19 +3281,19 @@
     },
     {
      "id": "vnu_3626__p1_d46_0",
-     "score": 0.8457
+     "score": 0.8456
     },
     {
      "id": "vnu_3626__p1_d23_0",
-     "score": 0.8446
+     "score": 0.8445
     },
     {
      "id": "vnu_3626__p1_d42_0",
-     "score": 0.8438
+     "score": 0.8437
     },
     {
      "id": "vnu_3626__p1_d47_1",
-     "score": 0.8432
+     "score": 0.8431
     }
    ],
    "first_hit": 8,
@@ -1454,43 +3313,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d23_0",
-     "score": 0.8809
+     "score": 0.8811
     },
     {
      "id": "vnu_3626__p1_d21_2",
-     "score": 0.8417
+     "score": 0.8419
     },
     {
      "id": "vnu_32__p1_pl0_1",
-     "score": 0.8402
+     "score": 0.8405
     },
     {
      "id": "vnu_3626__p1_d44_1",
-     "score": 0.8387
+     "score": 0.839
     },
     {
      "id": "vnu_32__p1_pl0_2",
-     "score": 0.8383
+     "score": 0.8385
     },
     {
      "id": "vnu_32__p1_pl0_0",
-     "score": 0.8358
+     "score": 0.836
     },
     {
      "id": "vnu_32__p1_pl0_4",
-     "score": 0.8348
+     "score": 0.835
     },
     {
      "id": "vnu_32__p1_pl0_3",
-     "score": 0.8333
+     "score": 0.8335
     },
     {
      "id": "vnu_3626__p1_d35_1",
-     "score": 0.8323
+     "score": 0.8325
     },
     {
      "id": "vnu_32__p1_d33_0",
-     "score": 0.8306
+     "score": 0.8308
     }
    ],
    "first_hit": 1,
@@ -1510,15 +3369,15 @@
    "top": [
     {
      "id": "vnu_3626__p1_d28_0",
-     "score": 0.8565
+     "score": 0.8566
     },
     {
      "id": "vnu_3626__p1_d29_0",
-     "score": 0.8379
+     "score": 0.838
     },
     {
      "id": "vnu_3626__p1_d29_1",
-     "score": 0.8248
+     "score": 0.8249
     },
     {
      "id": "vnu_3626__p1_d27_4",
@@ -1526,27 +3385,27 @@
     },
     {
      "id": "vnu_3626__p1_d27_3",
-     "score": 0.8223
+     "score": 0.8224
     },
     {
      "id": "vnu_3626__p1_d26_0",
-     "score": 0.8221
+     "score": 0.8222
     },
     {
      "id": "vnu_32__p1_d25_1",
-     "score": 0.8184
+     "score": 0.8185
     },
     {
      "id": "vnu_3626__p1_d26_2",
-     "score": 0.8182
+     "score": 0.8183
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.817
     },
     {
      "id": "vnu_3626__p1_d22_0",
-     "score": 0.8148
-    },
-    {
-     "id": "vnu_3626__p1_d38_2",
-     "score": 0.8146
+     "score": 0.8149
     }
    ],
    "first_hit": 1,
@@ -1566,43 +3425,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d26_2",
-     "score": 0.857
+     "score": 0.8568
     },
     {
      "id": "vnu_3626__p1_d26_0",
-     "score": 0.8521
+     "score": 0.8519
     },
     {
      "id": "vnu_3626__p1_d26_1",
-     "score": 0.8479
+     "score": 0.8477
     },
     {
      "id": "vnu_3626__p1_d44_0",
-     "score": 0.838
+     "score": 0.8378
     },
     {
      "id": "vnu_3626__p1_d25_0",
-     "score": 0.8342
+     "score": 0.834
     },
     {
      "id": "vnu_3626__p1_d35_1",
-     "score": 0.8315
+     "score": 0.8314
     },
     {
      "id": "vnu_3626__p1_d28_0",
-     "score": 0.8284
+     "score": 0.8282
     },
     {
      "id": "vnu_3626__p1_d44_1",
-     "score": 0.8283
+     "score": 0.8282
     },
     {
      "id": "vnu_3626__p1_d14_1",
-     "score": 0.826
+     "score": 0.8258
     },
     {
      "id": "vnu_32__p1_d27_0",
-     "score": 0.8257
+     "score": 0.8256
     }
    ],
    "first_hit": 1,
@@ -1790,43 +3649,43 @@
    "top": [
     {
      "id": "uet_1931__p0_d8_0",
-     "score": 0.8676
+     "score": 0.8672
     },
     {
      "id": "uet_1931__p0_d7_0",
-     "score": 0.8427
+     "score": 0.8423
     },
     {
      "id": "uet_1931__p0_d5_0",
-     "score": 0.8407
+     "score": 0.8404
     },
     {
      "id": "uet_1931__p0_d5_1",
-     "score": 0.8326
+     "score": 0.8323
     },
     {
      "id": "uet_1931__p0_d4_0",
-     "score": 0.8286
+     "score": 0.8282
     },
     {
      "id": "vnu_3626__p1_d26_1",
-     "score": 0.824
+     "score": 0.8237
     },
     {
      "id": "vnu_3626__p1_d26_2",
-     "score": 0.8221
+     "score": 0.8218
     },
     {
      "id": "uet_1931__p0_d6_0",
-     "score": 0.822
+     "score": 0.8217
     },
     {
      "id": "vnu_3626__p1_d36_1",
-     "score": 0.8219
+     "score": 0.8216
     },
     {
-     "id": "vnu_3626__p1_d24_0",
-     "score": 0.8201
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8207
     }
    ],
    "first_hit": 1,
@@ -1850,7 +3709,7 @@
     },
     {
      "id": "vnu_32__p1_d31_0",
-     "score": 0.8562
+     "score": 0.8561
     },
     {
      "id": "uet_1931__p0_d2_0",
@@ -1858,27 +3717,27 @@
     },
     {
      "id": "uet_1931__p0_d7_0",
-     "score": 0.8497
+     "score": 0.8496
     },
     {
      "id": "uet_1931__p0_d5_0",
      "score": 0.8486
     },
     {
-     "id": "vnu_32__p1_d33_0",
+     "id": "uet_1931__p0_d1_0",
      "score": 0.8482
     },
     {
-     "id": "uet_1931__p0_d1_0",
-     "score": 0.848
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8481
     },
     {
      "id": "vnu_3626__p1_d35_1",
-     "score": 0.847
+     "score": 0.8469
     },
     {
      "id": "vnu_32__p1_d32_0",
-     "score": 0.8453
+     "score": 0.8451
     },
     {
      "id": "vnu_32__p1_pl0_0",
@@ -1960,7 +3819,7 @@
    "top": [
     {
      "id": "vnu_3626__p1_d13_0",
-     "score": 0.8674
+     "score": 0.8675
     },
     {
      "id": "vnu_1011__p0_m3_1",
@@ -1968,7 +3827,7 @@
     },
     {
      "id": "vnu_1011__p0_m1_0",
-     "score": 0.8619
+     "score": 0.862
     },
     {
      "id": "vnu_1011__p0_m3_2",
@@ -1988,15 +3847,15 @@
     },
     {
      "id": "vnu_1011__p0_m2_1",
-     "score": 0.8564
+     "score": 0.8565
     },
     {
      "id": "vnu_3626__p1_d29_1",
-     "score": 0.8517
+     "score": 0.8518
     },
     {
      "id": "vnu_1011__p0_pre_0",
-     "score": 0.8517
+     "score": 0.8518
     }
    ],
    "first_hit": 1,
@@ -2017,43 +3876,43 @@
    "top": [
     {
      "id": "vnu_1011__p0_m1_0",
-     "score": 0.8836
+     "score": 0.8834
     },
     {
      "id": "vnu_1011__p0_m1_1",
-     "score": 0.8707
+     "score": 0.8705
     },
     {
      "id": "vnu_1011__p0_m1_2",
-     "score": 0.8704
+     "score": 0.8703
     },
     {
      "id": "vnu_3626__p1_d29_1",
-     "score": 0.8693
+     "score": 0.8692
     },
     {
      "id": "vnu_1011__p0_m3_1",
-     "score": 0.8635
+     "score": 0.8633
     },
     {
      "id": "vnu_3626__p1_d5_0",
-     "score": 0.8611
+     "score": 0.861
     },
     {
      "id": "vnu_1011__p0_pl1_1",
-     "score": 0.86
+     "score": 0.8599
     },
     {
      "id": "vnu_1011__p0_m3_2",
-     "score": 0.858
+     "score": 0.8578
     },
     {
      "id": "vnu_1011__p0_m2_1",
-     "score": 0.8567
+     "score": 0.8566
     },
     {
      "id": "vnu_1011__p0_m3_0",
-     "score": 0.8553
+     "score": 0.8551
     }
    ],
    "first_hit": 1,
@@ -2074,43 +3933,43 @@
    "top": [
     {
      "id": "uet_1931__p0_d5_1",
-     "score": 0.8659
+     "score": 0.866
     },
     {
      "id": "uet_1931__p0_d5_0",
-     "score": 0.8553
+     "score": 0.8554
     },
     {
      "id": "uet_1931__p0_d7_0",
-     "score": 0.8453
+     "score": 0.8454
     },
     {
      "id": "vnu_3626__p1_d5_0",
-     "score": 0.8414
+     "score": 0.8416
     },
     {
      "id": "vnu_3626__p1_d38_1",
-     "score": 0.8393
+     "score": 0.8395
     },
     {
      "id": "vnu_3626__p1_d43_0",
-     "score": 0.8374
+     "score": 0.8375
     },
     {
      "id": "uet_1931__p0_d8_0",
-     "score": 0.8358
+     "score": 0.836
     },
     {
      "id": "vnu_3626__p1_d16_0",
-     "score": 0.8346
+     "score": 0.8348
     },
     {
      "id": "vnu_3626__p1_d21_1",
-     "score": 0.8345
+     "score": 0.8346
     },
     {
      "id": "vnu_3626__p1_d38_0",
-     "score": 0.8342
+     "score": 0.8344
     }
    ],
    "first_hit": 1,
@@ -2134,11 +3993,11 @@
      "score": 0.8641
     },
     {
-     "id": "vnu_3626__p1_d5_0",
+     "id": "vnu_3626__p1_d41_0",
      "score": 0.8473
     },
     {
-     "id": "vnu_3626__p1_d41_0",
+     "id": "vnu_3626__p1_d5_0",
      "score": 0.8473
     },
     {
@@ -2151,7 +4010,7 @@
     },
     {
      "id": "vnu_3626__p1_d43_1",
-     "score": 0.846
+     "score": 0.8457
     },
     {
      "id": "vnu_3626__p1_d37_0",
@@ -2170,12 +4029,12 @@
      "score": 0.8399
     }
    ],
-   "first_hit": 2,
+   "first_hit": 3,
    "R@1": 0.0,
    "R@3": 0.5,
    "R@5": 0.5,
    "R@10": 0.5,
-   "MRR@10": 0.5
+   "MRR@10": 0.3333333333333333
   },
   {
    "id": "tv2_039",
@@ -2188,43 +4047,43 @@
    "top": [
     {
      "id": "vnu_3626__p1_d26_0",
-     "score": 0.8558
+     "score": 0.856
     },
     {
      "id": "vnu_3626__p1_d28_0",
-     "score": 0.8546
+     "score": 0.8547
     },
     {
      "id": "vnu_3626__p1_d27_3",
-     "score": 0.8472
+     "score": 0.8474
     },
     {
      "id": "vnu_3626__p1_d27_4",
-     "score": 0.8414
+     "score": 0.8415
     },
     {
      "id": "vnu_3626__p1_d25_0",
-     "score": 0.8409
+     "score": 0.8411
     },
     {
      "id": "vnu_3626__p1_d21_0",
-     "score": 0.8405
+     "score": 0.8406
     },
     {
      "id": "vnu_3626__p1_d21_2",
-     "score": 0.8391
+     "score": 0.8393
     },
     {
      "id": "vnu_3626__p1_d26_2",
-     "score": 0.8387
+     "score": 0.8389
     },
     {
      "id": "vnu_3626__p1_d14_1",
-     "score": 0.8367
+     "score": 0.8368
     },
     {
      "id": "uet_1931__p0_d8_0",
-     "score": 0.8357
+     "score": 0.8359
     }
    ],
    "first_hit": 1,
@@ -2233,11 +4092,1136 @@
    "R@5": 1.0,
    "R@10": 1.0,
    "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_001",
+   "type": "fact",
+   "question": "Điểm rèn luyện cả năm học của sinh viên được tính ra sao?",
+   "gold": [
+    "vnu_32__p1_d23_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8873
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8606
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8584
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8579
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.8481
+    },
+    {
+     "id": "vnu_32__p1_d26_1",
+     "score": 0.8453
+    },
+    {
+     "id": "vnu_3626__p1_d43_1",
+     "score": 0.8445
+    },
+    {
+     "id": "vnu_3626__p1_d43_0",
+     "score": 0.8445
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8442
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8434
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_002",
+   "type": "fact",
+   "question": "Ở cấp khoa, ai đứng đầu hội đồng chấm điểm rèn luyện cho sinh viên?",
+   "gold": [
+    "vnu_32__p1_d26_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8488
+    },
+    {
+     "id": "vnu_32__p1_d26_1",
+     "score": 0.8346
+    },
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8308
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8242
+    },
+    {
+     "id": "vnu_3626__p1_d39_0",
+     "score": 0.8229
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8192
+    },
+    {
+     "id": "vnu_32__p1_d24_2",
+     "score": 0.8178
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8168
+    },
+    {
+     "id": "vnu_3626__p1_d39_1",
+     "score": 0.8168
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8158
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_003",
+   "type": "fact",
+   "question": "Nếu một học kỳ sinh viên không tham gia chấm điểm rèn luyện thì kết quả của học kỳ đó là gì?",
+   "gold": [
+    "vnu_32__p1_d27_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8624
+    },
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8588
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8586
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8518
+    },
+    {
+     "id": "vnu_3626__p1_d41_0",
+     "score": 0.8407
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8397
+    },
+    {
+     "id": "vnu_3626__p1_d42_0",
+     "score": 0.8385
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8378
+    },
+    {
+     "id": "vnu_3626__p1_d41_1",
+     "score": 0.8367
+    },
+    {
+     "id": "uet_798__p1_d6_0",
+     "score": 0.8356
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_004",
+   "type": "fact",
+   "question": "Điểm rèn luyện của cả khóa học được ghi vào đâu khi sinh viên ra trường?",
+   "gold": [
+    "vnu_32__p1_d27_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8681
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8526
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8512
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.847
+    },
+    {
+     "id": "vnu_3626__p1_d43_1",
+     "score": 0.8406
+    },
+    {
+     "id": "uet_798__p1_d2_0",
+     "score": 0.8374
+    },
+    {
+     "id": "vnu_3626__p1_d47_1",
+     "score": 0.8345
+    },
+    {
+     "id": "vnu_3626__p1_d43_0",
+     "score": 0.8344
+    },
+    {
+     "id": "vnu_3626__p1_d42_0",
+     "score": 0.8333
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8313
+    }
+   ],
+   "first_hit": 4,
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 0.25
+  },
+  {
+   "id": "tv3_005",
+   "type": "number",
+   "question": "Điểm rèn luyện được chấm theo thang điểm bao nhiêu?",
+   "gold": [
+    "vnu_32__p1_d23_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8467
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8401
+    },
+    {
+     "id": "vnu_3626__p1_d41_0",
+     "score": 0.8317
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8237
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8235
+    },
+    {
+     "id": "vnu_3626__p1_d43_0",
+     "score": 0.8217
+    },
+    {
+     "id": "vnu_3626__p1_d39_0",
+     "score": 0.821
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8195
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.8181
+    },
+    {
+     "id": "vnu_3626__p1_d41_1",
+     "score": 0.8178
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_006",
+   "type": "number",
+   "question": "Đạt từ bao nhiêu điểm rèn luyện trở lên thì được xếp loại xuất sắc?",
+   "gold": [
+    "vnu_32__p1_d25_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8681
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8488
+    },
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.846
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8459
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8362
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8321
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8308
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.8302
+    },
+    {
+     "id": "vnu_32__p1_d24_1",
+     "score": 0.8289
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8288
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_007",
+   "type": "number",
+   "question": "Kết quả rèn luyện phải được công bố cho sinh viên chậm nhất bao nhiêu ngày trước khi có quyết định chính thức?",
+   "gold": [
+    "vnu_32__p1_d26_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d26_1",
+     "score": 0.8738
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8655
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8572
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8561
+    },
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.8523
+    },
+    {
+     "id": "vnu_3626__p1_d38_1",
+     "score": 0.8458
+    },
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8427
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8407
+    },
+    {
+     "id": "vnu_3626__p1_d50_0",
+     "score": 0.8384
+    },
+    {
+     "id": "vnu_32__p1_d21_0",
+     "score": 0.8378
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_008",
+   "type": "number",
+   "question": "Bị kỷ luật cảnh cáo thì sau bao lâu không tái phạm quyết định kỷ luật đương nhiên hết hiệu lực?",
+   "gold": [
+    "vnu_32__p1_d33_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8811
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8517
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.8515
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8452
+    },
+    {
+     "id": "vnu_32__p1_pl0_2",
+     "score": 0.8383
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8372
+    },
+    {
+     "id": "vnu_32__p1_pl0_5",
+     "score": 0.8368
+    },
+    {
+     "id": "vnu_32__p1_pl0_3",
+     "score": 0.8354
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8354
+    },
+    {
+     "id": "vnu_32__p1_d31_1",
+     "score": 0.8343
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_009",
+   "type": "number",
+   "question": "Hội đồng thi đua, khen thưởng và kỷ luật sinh viên thường họp bao nhiêu lần mỗi học kỳ?",
+   "gold": [
+    "vnu_32__p1_d34_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d34_1",
+     "score": 0.8848
+    },
+    {
+     "id": "vnu_32__p1_d34_0",
+     "score": 0.8637
+    },
+    {
+     "id": "vnu_32__p1_d32_0",
+     "score": 0.8556
+    },
+    {
+     "id": "vnu_32__p1_d30_0",
+     "score": 0.8452
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8424
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8414
+    },
+    {
+     "id": "vnu_32__p1_d26_1",
+     "score": 0.8366
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8366
+    },
+    {
+     "id": "vnu_32__p1_d14_1",
+     "score": 0.836
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8353
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_010",
+   "type": "number",
+   "question": "Ngành có sinh viên tốt nghiệp sớm phải có tối thiểu bao nhiêu người trong một đợt xét tốt nghiệp thì mới xét thủ khoa ngay đợt đó?",
+   "gold": [
+    "uet_dc2025__p0_pl0_0"
+   ],
+   "top": [
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8789
+    },
+    {
+     "id": "vnu_3626__p1_d46_0",
+     "score": 0.8435
+    },
+    {
+     "id": "vnu_3626__p1_d47_0",
+     "score": 0.8405
+    },
+    {
+     "id": "vnu_3626__p1_d21_3",
+     "score": 0.8371
+    },
+    {
+     "id": "vnu_3626__p1_d39_1",
+     "score": 0.8343
+    },
+    {
+     "id": "vnu_3626__p1_d39_0",
+     "score": 0.8335
+    },
+    {
+     "id": "vnu_32__p1_d32_0",
+     "score": 0.8321
+    },
+    {
+     "id": "uet_1931__p0_d7_0",
+     "score": 0.8306
+    },
+    {
+     "id": "vnu_32__p1_d20_0",
+     "score": 0.8287
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8285
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_011",
+   "type": "condition",
+   "question": "Sinh viên bị xếp rèn luyện yếu hoặc kém liên tiếp thì bị xử lý như thế nào?",
+   "gold": [
+    "vnu_32__p1_d27_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8692
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8641
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8541
+    },
+    {
+     "id": "vnu_32__p1_pl0_4",
+     "score": 0.842
+    },
+    {
+     "id": "vnu_32__p1_pl0_2",
+     "score": 0.8411
+    },
+    {
+     "id": "vnu_32__p1_d26_1",
+     "score": 0.841
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.839
+    },
+    {
+     "id": "vnu_32__p1_pl0_1",
+     "score": 0.8386
+    },
+    {
+     "id": "vnu_32__p1_pl0_0",
+     "score": 0.8386
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8375
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_012",
+   "type": "condition",
+   "question": "Đã bị kỷ luật khiển trách thì điểm rèn luyện cao nhất được xếp loại nào?",
+   "gold": [
+    "vnu_32__p1_d25_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8636
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8344
+    },
+    {
+     "id": "vnu_32__p1_d25_1",
+     "score": 0.8296
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8267
+    },
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8266
+    },
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8261
+    },
+    {
+     "id": "vnu_32__p1_d27_0",
+     "score": 0.8252
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8226
+    },
+    {
+     "id": "vnu_3626__p1_d35_0",
+     "score": 0.8209
+    },
+    {
+     "id": "vnu_32__p1_pl0_5",
+     "score": 0.8183
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_013",
+   "type": "condition",
+   "question": "Trường hợp nào sinh viên bị đình chỉ học tập có thời hạn?",
+   "gold": [
+    "vnu_32__p1_d31_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8792
+    },
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8642
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8632
+    },
+    {
+     "id": "vnu_3626__p1_d36_0",
+     "score": 0.8623
+    },
+    {
+     "id": "vnu_3626__p1_d44_1",
+     "score": 0.8585
+    },
+    {
+     "id": "vnu_3626__p1_d35_2",
+     "score": 0.858
+    },
+    {
+     "id": "vnu_3626__p1_d24_0",
+     "score": 0.8556
+    },
+    {
+     "id": "vnu_3626__p1_d36_1",
+     "score": 0.8529
+    },
+    {
+     "id": "vnu_3626__p1_d23_0",
+     "score": 0.8528
+    },
+    {
+     "id": "vnu_3626__p1_d24_1",
+     "score": 0.8514
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_014",
+   "type": "condition",
+   "question": "Ở Trường Đại học Công nghệ, muốn được công nhận Sinh viên Giỏi thì điểm học phần và rèn luyện cần đạt gì?",
+   "gold": [
+    "uet_798__p1_d5_0"
+   ],
+   "top": [
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.9031
+    },
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.8721
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8707
+    },
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8704
+    },
+    {
+     "id": "uet_798__p1_d6_0",
+     "score": 0.8702
+    },
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8676
+    },
+    {
+     "id": "uet_798__p1_d10_0",
+     "score": 0.8651
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8651
+    },
+    {
+     "id": "uet_798__p1_d2_0",
+     "score": 0.8636
+    },
+    {
+     "id": "uet_798__p1_d4_0",
+     "score": 0.8604
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_015",
+   "type": "condition",
+   "question": "Muốn được xét thủ khoa ngành học thì sinh viên phải đạt loại gì về điểm trung bình chung và rèn luyện toàn khóa?",
+   "gold": [
+    "uet_dc2025__p0_pl0_0"
+   ],
+   "top": [
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8721
+    },
+    {
+     "id": "vnu_32__p1_d23_0",
+     "score": 0.8622
+    },
+    {
+     "id": "vnu_3626__p1_d47_1",
+     "score": 0.8427
+    },
+    {
+     "id": "vnu_3626__p1_d43_1",
+     "score": 0.8396
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8383
+    },
+    {
+     "id": "uet_1931__p0_d5_0",
+     "score": 0.838
+    },
+    {
+     "id": "vnu_3626__p1_d43_0",
+     "score": 0.8374
+    },
+    {
+     "id": "vnu_3626__p1_d46_0",
+     "score": 0.836
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8352
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.835
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_016",
+   "type": "condition",
+   "question": "Hai sinh viên cùng ngành bằng điểm học tập thì ai được thủ khoa ngành?",
+   "gold": [
+    "uet_dc2025__p0_pl0_0"
+   ],
+   "top": [
+    {
+     "id": "uet_dc2025__p0_pl0_0",
+     "score": 0.8418
+    },
+    {
+     "id": "vnu_3626__p1_d26_1",
+     "score": 0.8153
+    },
+    {
+     "id": "uet_1931__p0_d8_0",
+     "score": 0.8118
+    },
+    {
+     "id": "uet_798__p1_d3_0",
+     "score": 0.8113
+    },
+    {
+     "id": "vnu_3626__p1_d26_2",
+     "score": 0.8112
+    },
+    {
+     "id": "vnu_3626__p1_d26_0",
+     "score": 0.8086
+    },
+    {
+     "id": "vnu_3626__p1_d21_3",
+     "score": 0.807
+    },
+    {
+     "id": "vnu_3626__p1_d14_1",
+     "score": 0.8027
+    },
+    {
+     "id": "vnu_3626__p1_d27_4",
+     "score": 0.8025
+    },
+    {
+     "id": "vnu_32__p1_d26_0",
+     "score": 0.8015
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 1.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_017",
+   "type": "multi",
+   "question": "Sinh viên đã bị kỷ luật cảnh cáo trong năm có được xét Sinh viên Xuất sắc của trường không, và vì sao?",
+   "gold": [
+    "uet_798__p1_d4_0",
+    "vnu_32__p1_d25_0"
+   ],
+   "top": [
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8582
+    },
+    {
+     "id": "vnu_32__p1_d32_0",
+     "score": 0.8526
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8508
+    },
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8503
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8479
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8475
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.8475
+    },
+    {
+     "id": "uet_798__p1_d4_0",
+     "score": 0.8463
+    },
+    {
+     "id": "vnu_3626__p1_d35_0",
+     "score": 0.8448
+    },
+    {
+     "id": "vnu_32__p1_d31_1",
+     "score": 0.8429
+    }
+   ],
+   "first_hit": 7,
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 0.0,
+   "R@10": 1.0,
+   "MRR@10": 0.14285714285714285
+  },
+  {
+   "id": "tv3_018",
+   "type": "multi",
+   "question": "Điều kiện về điểm học phần thấp nhất để đạt Sinh viên Xuất sắc khác nhau thế nào giữa quy chế của ĐHQGHN và quy định của Trường Đại học Công nghệ?",
+   "gold": [
+    "uet_798__p1_d4_0",
+    "vnu_32__p1_d29_0"
+   ],
+   "top": [
+    {
+     "id": "uet_798__p1_d4_0",
+     "score": 0.8859
+    },
+    {
+     "id": "uet_1931__p0_d1_0",
+     "score": 0.8775
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8722
+    },
+    {
+     "id": "vnu_32__p1_d2_0",
+     "score": 0.8721
+    },
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.8716
+    },
+    {
+     "id": "vnu_32__p1_d1_0",
+     "score": 0.8714
+    },
+    {
+     "id": "vnu_3626__p1_d46_0",
+     "score": 0.871
+    },
+    {
+     "id": "vnu_32__p1_d29_0",
+     "score": 0.8701
+    },
+    {
+     "id": "uet_798__p1_d5_0",
+     "score": 0.8694
+    },
+    {
+     "id": "uet_798__p1_d10_0",
+     "score": 0.8692
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 0.5,
+   "R@5": 0.5,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_019",
+   "type": "multi",
+   "question": "Tập thể lớp cần bao nhiêu phần trăm sinh viên khá trở lên để đạt Tập thể Tiên tiến theo quy chế của ĐHQGHN và theo quy định của Trường ĐHCN?",
+   "gold": [
+    "uet_798__p1_d8_0",
+    "vnu_32__p1_d29_1"
+   ],
+   "top": [
+    {
+     "id": "uet_798__p1_d8_0",
+     "score": 0.8665
+    },
+    {
+     "id": "vnu_32__p1_d29_1",
+     "score": 0.8597
+    },
+    {
+     "id": "uet_798__p1_d9_0",
+     "score": 0.8448
+    },
+    {
+     "id": "vnu_3626__p1_d5_0",
+     "score": 0.8381
+    },
+    {
+     "id": "vnu_1011__p0_m2_1",
+     "score": 0.8362
+    },
+    {
+     "id": "vnu_1011__p0_m1_0",
+     "score": 0.8361
+    },
+    {
+     "id": "vnu_1011__p0_m2_0",
+     "score": 0.835
+    },
+    {
+     "id": "vnu_3626__p1_d46_0",
+     "score": 0.8338
+    },
+    {
+     "id": "vnu_32__p1_d37_0",
+     "score": 0.8337
+    },
+    {
+     "id": "vnu_3626__p1_d27_1",
+     "score": 0.8322
+    }
+   ],
+   "first_hit": 1,
+   "R@1": 0.5,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 1.0
+  },
+  {
+   "id": "tv3_020",
+   "type": "multi",
+   "question": "Sinh viên đã bị khiển trách mà tái phạm thì bị hình thức kỷ luật nào, và quyết định kỷ luật còn hiệu lực thì ảnh hưởng gì đến việc xét tốt nghiệp?",
+   "gold": [
+    "vnu_32__p1_d31_0",
+    "vnu_32__p1_d32_0",
+    "vnu_32__p1_d32_1"
+   ],
+   "top": [
+    {
+     "id": "vnu_32__p1_d33_0",
+     "score": 0.8841
+    },
+    {
+     "id": "vnu_32__p1_d31_0",
+     "score": 0.8799
+    },
+    {
+     "id": "vnu_32__p1_d32_1",
+     "score": 0.8788
+    },
+    {
+     "id": "vnu_32__p1_d32_0",
+     "score": 0.8762
+    },
+    {
+     "id": "vnu_32__p1_d31_1",
+     "score": 0.8695
+    },
+    {
+     "id": "vnu_3626__p1_d35_1",
+     "score": 0.8657
+    },
+    {
+     "id": "vnu_32__p1_d25_0",
+     "score": 0.865
+    },
+    {
+     "id": "vnu_3626__p1_d35_0",
+     "score": 0.8624
+    },
+    {
+     "id": "vnu_32__p1_pl0_5",
+     "score": 0.8611
+    },
+    {
+     "id": "vnu_32__p1_pl0_2",
+     "score": 0.8573
+    }
+   ],
+   "first_hit": 2,
+   "R@1": 0.0,
+   "R@3": 1.0,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "MRR@10": 0.5
   }
  ],
  "config": {
   "retriever": "dense_e5-base",
   "chunks": "data/corpus/chunks.jsonl",
-  "n_chunks": 223
+  "n_chunks": 224
  }
 }

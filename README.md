@@ -153,7 +153,7 @@ python scripts/table.py
 - **Kết quả chính** (chi tiết mọi bảng xem [results/qa/TABLES.md](results/qa/TABLES.md), ví dụ đúng/sai xem [results/qa/qa_examples.md](results/qa/qa_examples.md), biểu đồ lỗi xem [results/figures/qa_error_analysis.png](results/figures/qa_error_analysis.png)):
   - Cấu hình tốt nhất theo Validation: `run1_xlmr_lr5e-5_ep4_len384` ($\tau_{\text{null}} = -0.8125$) đạt **Val EM 51.65 / Val F1 64.92**, **Test EM 54.30 / Test F1 62.48** (HasAns EM/F1: `49.64 / 61.41`, NoAns Acc: `64.94%`).
   - Reader S6 trên bộ 124 câu RAG quy chế: **Dense** đạt Overall Token-F1 `35.32`, từ chối đúng câu ngoài kho **90.62%**; **BM25** đạt Overall Token-F1 `36.61`, từ chối đúng câu ngoài kho **93.75%**.
-- **Trọng số mô hình (`best_model/`)**: không đưa lên Git; lưu ngoài tại *(TV1 dán link Google Drive / Hugging Face của `run1_xlmr_lr5e-5_ep4_len384/best_model` tại đây)*.
+- **Trọng số mô hình (`best_model/`)**: không đưa lên Git; lưu ngoài tại(https://drive.google.com/drive/folders/1hSrIT3I4ZPnIIMsA_RrOnXZWVoM7utE7?usp=sharing).
 
 ## Sinh câu trả lời & đánh giá ảo giác (TV3)
 

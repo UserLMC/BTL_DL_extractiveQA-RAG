@@ -1,7 +1,7 @@
 {
  "models": [
   "Qwen/Qwen2.5-7B-Instruct",
-  "xlmr_run2_lr5e5_ep3_len384"
+  "run1_xlmr_lr5e-5_ep4_len384"
  ],
  "human": {
   "by_config": {
@@ -159,20 +159,20 @@
   "S6": {
    "hit": {
     "n": 80,
-    "token_f1": 0.2342,
-    "false_refusal": 0.4375
+    "token_f1": 0.1825,
+    "false_refusal": 0.5875
    },
    "miss": {
     "n": 12,
-    "token_f1": 0.0043,
-    "false_refusal": 0.9167
+    "token_f1": 0.0171,
+    "false_refusal": 0.8333
    }
   },
   "S6_bm25": {
    "hit": {
     "n": 84,
-    "token_f1": 0.2205,
-    "false_refusal": 0.4524
+    "token_f1": 0.1833,
+    "false_refusal": 0.5714
    },
    "miss": {
     "n": 8,

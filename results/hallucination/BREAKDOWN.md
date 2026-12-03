@@ -1,6 +1,6 @@
 # Phân tích ảo giác theo loại câu hỏi và chất lượng truy hồi
 
-124 câu hỏi; câu trả lời từ `results/rag/generations.jsonl`, `results/rag/s6_bm25_k3.jsonl`, `results/rag/s6_dense_k3.jsonl` (mô hình: Qwen/Qwen2.5-7B-Instruct, xlmr_run2_lr5e5_ep3_len384).
+124 câu hỏi; câu trả lời từ `results/rag/generations.jsonl`, `results/rag/s6_bm25_k3.jsonl`, `results/rag/s6_dense_k3.jsonl` (mô hình: Qwen/Qwen2.5-7B-Instruct, run1_xlmr_lr5e-5_ep4_len384).
 
 ## Bảng A. Phân bố nhãn theo cấu hình (nhãn người)
 
@@ -45,7 +45,7 @@ _180 mục có nhãn cuối; 0 mục chung hoà phiếu chưa tính._
 | S4 | miss | 10 | 5.5 | 0.0% (0/10) | 80.0% (8/10) |
 | S5 | hit | 80 | 53.6 | 12.5% (10/80) | 0.0% (0/80) |
 | S5 | miss | 12 | 27.0 | 0.0% (0/12) | 0.0% (0/12) |
-| S6 | hit | 80 | 23.4 | 2.5% (2/80) | 43.8% (35/80) |
-| S6 | miss | 12 | 0.4 | 0.0% (0/12) | 91.7% (11/12) |
-| S6_bm25 | hit | 84 | 22.0 | 2.4% (2/84) | 45.2% (38/84) |
+| S6 | hit | 80 | 18.2 | 2.5% (2/80) | 58.8% (47/80) |
+| S6 | miss | 12 | 1.7 | 0.0% (0/12) | 83.3% (10/12) |
+| S6_bm25 | hit | 84 | 18.3 | 2.4% (2/84) | 57.1% (48/84) |
 | S6_bm25 | miss | 8 | 0.0 | 0.0% (0/8) | 100.0% (8/8) |

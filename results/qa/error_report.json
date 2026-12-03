@@ -1,0 +1,97 @@
+{
+  "overall": {
+    "count": 3814,
+    "EM": 54.3,
+    "F1": 62.48
+  },
+  "by_question_type": {
+    "Ai / Con người": {
+      "count": 305,
+      "EM": 59.34,
+      "F1": 63.47
+    },
+    "Bao nhiêu / Con số": {
+      "count": 371,
+      "EM": 54.99,
+      "F1": 61.49
+    },
+    "Cái gì / Sự vật": {
+      "count": 1112,
+      "EM": 53.42,
+      "F1": 64.23
+    },
+    "Khi nào / Thời gian": {
+      "count": 287,
+      "EM": 63.07,
+      "F1": 67.54
+    },
+    "Khác": {
+      "count": 917,
+      "EM": 56.49,
+      "F1": 63.16
+    },
+    "Như thế nào / Cách thức": {
+      "count": 349,
+      "EM": 45.85,
+      "F1": 58.42
+    },
+    "Tại sao / Nguyên nhân": {
+      "count": 266,
+      "EM": 45.49,
+      "F1": 56.27
+    },
+    "Ở đâu / Địa điểm": {
+      "count": 207,
+      "EM": 54.11,
+      "F1": 58.2
+    }
+  },
+  "by_answer_length": {
+    "Dài (>10 từ)": {
+      "count": 738,
+      "EM": 45.8,
+      "F1": 61.79
+    },
+    "NoAns (0 từ)": {
+      "count": 1161,
+      "EM": 64.94,
+      "F1": 64.94
+    },
+    "Ngắn (1–3 từ)": {
+      "count": 964,
+      "EM": 52.49,
+      "F1": 59.12
+    },
+    "Trung bình (4–10 từ)": {
+      "count": 951,
+      "EM": 49.74,
+      "F1": 63.42
+    }
+  },
+  "error_breakdown": {
+    "HasAns_Exact (EM=1)": {
+      "count": 1317,
+      "ratio_pct": 34.53
+    },
+    "HasAns_Partial (0<F1<1)": {
+      "count": 492,
+      "ratio_pct": 12.9
+    },
+    "HasAns_WrongSpan (F1=0, pred!='')": {
+      "count": 80,
+      "ratio_pct": 2.1
+    },
+    "HasAns_FalseAbstain (bỏ qua câu có đáp án)": {
+      "count": 764,
+      "ratio_pct": 20.03
+    },
+    "NoAns_CorrectAbstain (từ chối đúng)": {
+      "count": 754,
+      "ratio_pct": 19.77
+    },
+    "NoAns_FalseAnswer (trả lời bừa câu NoAns)": {
+      "count": 407,
+      "ratio_pct": 10.67
+    }
+  }
+}

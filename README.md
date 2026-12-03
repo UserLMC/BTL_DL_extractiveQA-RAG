@@ -18,18 +18,22 @@ Mọi lệnh bên dưới chạy từ thư mục gốc của repo.
 
 ```
 data/
+  viquad.py                    # tải taidng/UIT-ViQuAD2.0 từ HF, chuẩn hóa NFC, chia theo bài viết
   corpus/sources.csv           # danh sách văn bản + link PDF (PDF không đưa vào repo)
   corpus/ocr_fixes.tsv         # bảng sửa lỗi OCR (áp dụng tự động)
   corpus/manual/               # trang chép tay thay cho OCR (bảng phụ lục)
   corpus/text/*.txt            # văn bản đã làm sạch (đầu ra của parse_pdf)
   corpus/chunks*.jsonl         # các cách chia đoạn
   rag_test/                    # bộ câu hỏi test RAG + hướng dẫn soạn câu hỏi
+qa/
+  preprocess.py, postprocess.py, qa_metrics.py, train.py, error_analysis.py
+  test/                        # unit test tiền xử lý, hậu xử lý và EM/F1
 rag/
   corpus/      download.py, parse_pdf.py, chunk.py
   retrieval/   text.py, bm25.py, dense.py, gold.py, eval_retrieval.py, export_topk.py
   hallucination/  annotation.py (bảng gán nhãn ảo giác, đọc nhãn)
-scripts/       retrieval_tables.py, retrieval_errors.py, hallucination_breakdown.py, plot_figures.py
-results/       retrieval/ (kết quả từng câu + TABLES.md), hallucination/, figures/
+scripts/       table.py, run_s6_extractive.py, retrieval_tables.py, retrieval_errors.py, hallucination_breakdown.py, plot_figures.py
+results/       qa/ (run/, error_report.json, qa_examples.md, TABLES.md), retrieval/, rag/, hallucination/, figures/
 tests/
 ```
 
@@ -104,7 +108,52 @@ python scripts/plot_figures.py                      # -> results/figures/*.pdf
 
 ## Extractive QA (TV1)
 
-*(TV1 bổ sung)*
+Fine-tune `xlm-roberta-base` trên bộ dữ liệu tiếng Việt **UIT-ViQuAD 2.0** (`taidng/UIT-ViQuAD2.0`, có câu hỏi không có đáp án), chia theo bài viết với `seed=42` (0% rò rỉ bài viết giữa 3 tập):
+
+| Tập dữ liệu | Bài viết | Đoạn văn | Tổng câu hỏi | Có đáp án (HasAns) | Không đáp án (NoAns) | % NoAns |
+|---|---:|---:|---:|---:|---:|---:|
+| Train (90% train gốc) | 124 | 3.588 | 24.932 | 16.875 | 8.057 | 32.32% |
+| Validation (10% train gốc) | 14 | 513 | 3.522 | 2.363 | 1.159 | 32.91% |
+| Test (Official Dev, độc lập) | 19 | 557 | 3.814 | 2.653 | 1.161 | 30.44% |
+
+### Chuẩn bị dữ liệu, huấn luyện và đánh giá
+
+```bash
+# 1. Tải UIT-ViQuAD 2.0 từ Hugging Face, chuẩn hóa NFC và chia tập -> data/processed/*.jsonl
+python data/viquad.py
+
+# 2. Huấn luyện mô hình tốt nhất (Vòng 1: lr in {2e-5, 3e-5, 5e-5}; batch hiệu dụng 16, cosine, 4 epoch)
+python qa/train.py \
+  --model_name xlm-roberta-base \
+  --lr 5e-5 --epochs 4 --batch_size 8 --grad_accum 2 \
+  --max_len 384 --stride 128 --max_answer_length 80 \
+  --output_dir outputs/run1_xlmr_lr5e-5_ep4_len384 \
+  --run_name run1_xlmr_lr5e-5_ep4_len384
+
+# 3. Ablation Vòng 2 (max_len=512 và tắt sliding window)
+python qa/train.py --model_name xlm-roberta-base --lr 5e-5 --epochs 4 --batch_size 4 --grad_accum 4 --max_len 512 --stride 128 --max_answer_length 80 --output_dir outputs/run2_xlmr_lr5e-5_ep4_len512 --run_name run2_xlmr_lr5e-5_ep4_len512
+python qa/train.py --model_name xlm-roberta-base --lr 5e-5 --epochs 4 --batch_size 8 --grad_accum 2 --max_len 384 --no_sliding_window --max_answer_length 80 --output_dir outputs/run2_xlmr_lr5e-5_ep4_nosw --run_name run2_xlmr_lr5e-5_ep4_nosw
+
+# 4. Chỉ đánh giá lại từ checkpoint (không ghi đè metrics_summary.json cũ)
+python qa/train.py --eval_only --output_dir outputs/run1_xlmr_lr5e-5_ep4_len384
+
+# 5. Phân tích lỗi QA + tự động vẽ biểu đồ -> results/qa/error_report.json, error_examples.json, results/figures/qa_error_analysis.png
+python qa/error_analysis.py --pred_file outputs/run1_xlmr_lr5e-5_ep4_len384/test_predictions.json --out_dir results/qa
+
+# 6. Dùng XLM-R làm Extractive Reader trong RAG (cấu hình S6, top-3 chunks)
+PYTHONPATH=. python scripts/run_s6_extractive.py --model_dir <path_to_best_model> --model_id run1_xlmr_lr5e-5_ep4_len384 --config_name S6 --retriever dense --top_k 3 --max_answer_length 80 --null_thresh=-0.8125
+PYTHONPATH=. python scripts/run_s6_extractive.py --model_dir <path_to_best_model> --model_id run1_xlmr_lr5e-5_ep4_len384 --config_name S6_bm25 --retriever bm25 --top_k 3 --max_answer_length 80 --null_thresh=-0.8125
+
+# 7. Tái tạo toàn bộ bảng kết quả & mã LaTeX -> results/qa/TABLES.md
+python scripts/table.py
+```
+
+- **Phần tự cài đặt**: `qa/preprocess.py` (sliding window với `doc_stride=128`, ánh xạ vị trí ký tự sang token qua `offset_mapping`, gán nhãn `<s>`/CLS cho câu NoAns và cửa sổ không chứa đáp án, mask offset ngoài context về `(-1, -1)`), `qa/postprocess.py` (chuẩn hóa `log_softmax` trên `CLS + context`, tính `window_null_diff` theo từng cửa sổ, giới hạn `max_answer_length=80`), `qa/qa_metrics.py` (chuẩn hóa NFC/chữ thường/dấu câu tiếng Việt, tính EM/F1 tách riêng HasAns/NoAns và quét chính xác ngưỡng $\tau_{\text{null}}$ trong $O(N \log N)$), `SaveBestByValF1Callback` trong `qa/train.py` (chọn checkpoint theo **Val F1** sau mỗi epoch thay vì `eval_loss`, ghi log lên TensorBoard và `epoch_history.json`).
+- **Phần dùng thư viện**: backbone `AutoModelForQuestionAnswering`, fast tokenizer `AutoTokenizer` và `Trainer` của Hugging Face `transformers`; tải dữ liệu qua `datasets`.
+- **Kết quả chính** (chi tiết mọi bảng xem [results/qa/TABLES.md](results/qa/TABLES.md), ví dụ đúng/sai xem [results/qa/qa_examples.md](results/qa/qa_examples.md), biểu đồ lỗi xem [results/figures/qa_error_analysis.png](results/figures/qa_error_analysis.png)):
+  - Cấu hình tốt nhất theo Validation: `run1_xlmr_lr5e-5_ep4_len384` ($\tau_{\text{null}} = -0.8125$) đạt **Val EM 51.65 / Val F1 64.92**, **Test EM 54.30 / Test F1 62.48** (HasAns EM/F1: `49.64 / 61.41`, NoAns Acc: `64.94%`).
+  - Reader S6 trên bộ 124 câu RAG quy chế: **Dense** đạt Overall Token-F1 `35.32`, từ chối đúng câu ngoài kho **90.62%**; **BM25** đạt Overall Token-F1 `36.61`, từ chối đúng câu ngoài kho **93.75%**.
+- **Trọng số mô hình (`best_model/`)**: không đưa lên Git; lưu ngoài tại *(TV1 dán link Google Drive / Hugging Face của `run1_xlmr_lr5e-5_ep4_len384/best_model` tại đây)*.
 
 ## Sinh câu trả lời & đánh giá ảo giác (TV3)
 
@@ -114,4 +163,5 @@ python scripts/plot_figures.py                      # -> results/figures/*.pdf
 
 ```bash
 python -m pytest -q tests
+python -m unittest discover -s qa/test -v
 ```

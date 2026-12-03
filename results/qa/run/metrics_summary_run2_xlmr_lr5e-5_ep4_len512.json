@@ -1,0 +1,135 @@
+{
+  "run_name": "run2_xlmr_lr5e-5_ep4_len512",
+  "tb_log_dir": "/content/drive/MyDrive/QA_RAG_Project/logs/run2_xlmr_lr5e-5_ep4_len512",
+  "config": {
+    "model_name": "xlm-roberta-base",
+    "train_file": "/content/drive/MyDrive/QA_RAG_Project/data_hf/train.jsonl",
+    "val_file": "/content/drive/MyDrive/QA_RAG_Project/data_hf/val.jsonl",
+    "test_file": "/content/drive/MyDrive/QA_RAG_Project/data_hf/test.jsonl",
+    "output_dir": "/content/drive/MyDrive/QA_RAG_Project/checkpoint//run2_xlmr_lr5e-5_ep4_len512",
+    "log_dir": "/content/drive/MyDrive/QA_RAG_Project/logs",
+    "run_name": "run2_xlmr_lr5e-5_ep4_len512",
+    "max_len": 512,
+    "stride": 128,
+    "lr": 5e-05,
+    "epochs": 4,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "lr_scheduler_type": "cosine",
+    "seed": 42,
+    "n_best_size": 20,
+    "max_answer_length": 80,
+    "no_sliding_window": false,
+    "grad_checkpointing": false,
+    "debug_fraction": 1.0,
+    "logging_steps": 50,
+    "eval_only": false
+  },
+  "best_epoch": 4.0,
+  "best_null_threshold": -0.236328125,
+  "val_metrics_thresh_0": {
+    "EM": 50.28,
+    "F1": 64.22,
+    "total": 3522,
+    "HasAns_EM": 48.41,
+    "HasAns_F1": 69.18,
+    "HasAns_total": 2363,
+    "NoAns_EM": 54.1,
+    "NoAns_F1": 54.1,
+    "NoAns_total": 1159
+  },
+  "val_metrics_tuned": {
+    "EM": 50.77,
+    "F1": 64.48,
+    "total": 3522,
+    "HasAns_EM": 47.74,
+    "HasAns_F1": 68.17,
+    "HasAns_total": 2363,
+    "NoAns_EM": 56.95,
+    "NoAns_F1": 56.95,
+    "NoAns_total": 1159
+  },
+  "epoch_history": [
+    {
+      "epoch": 1.0,
+      "global_step": 1575,
+      "eval_loss": 1.5091,
+      "best_null_threshold": -0.579102,
+      "val_metrics_tuned": {
+        "EM": 39.98,
+        "F1": 53.53,
+        "total": 3522,
+        "HasAns_EM": 45.32,
+        "HasAns_F1": 65.52,
+        "HasAns_total": 2363,
+        "NoAns_EM": 29.08,
+        "NoAns_F1": 29.08,
+        "NoAns_total": 1159
+      }
+    },
+    {
+      "epoch": 2.0,
+      "global_step": 3150,
+      "eval_loss": 1.3387,
+      "best_null_threshold": 0.220703,
+      "val_metrics_tuned": {
+        "EM": 46.11,
+        "F1": 59.82,
+        "total": 3522,
+        "HasAns_EM": 46.17,
+        "HasAns_F1": 66.61,
+        "HasAns_total": 2363,
+        "NoAns_EM": 45.99,
+        "NoAns_F1": 45.99,
+        "NoAns_total": 1159
+      }
+    },
+    {
+      "epoch": 3.0,
+      "global_step": 4725,
+      "eval_loss": 1.3198,
+      "best_null_threshold": 0.179688,
+      "val_metrics_tuned": {
+        "EM": 49.06,
+        "F1": 63.38,
+        "total": 3522,
+        "HasAns_EM": 47.95,
+        "HasAns_F1": 69.29,
+        "HasAns_total": 2363,
+        "NoAns_EM": 51.34,
+        "NoAns_F1": 51.34,
+        "NoAns_total": 1159
+      }
+    },
+    {
+      "epoch": 4.0,
+      "global_step": 6300,
+      "eval_loss": 1.4025,
+      "best_null_threshold": -0.236328,
+      "val_metrics_tuned": {
+        "EM": 50.77,
+        "F1": 64.48,
+        "total": 3522,
+        "HasAns_EM": 47.74,
+        "HasAns_F1": 68.17,
+        "HasAns_total": 2363,
+        "NoAns_EM": 56.95,
+        "NoAns_F1": 56.95,
+        "NoAns_total": 1159
+      }
+    }
+  ],
+  "test_metrics": {
+    "EM": 53.8,
+    "F1": 62.84,
+    "total": 3814,
+    "HasAns_EM": 51.9,
+    "HasAns_F1": 64.9,
+    "HasAns_total": 2653,
+    "NoAns_EM": 58.14,
+    "NoAns_F1": 58.14,
+    "NoAns_total": 1161
+  }
+}

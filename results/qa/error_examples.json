@@ -1,0 +1,333 @@
+{
+  "HasAns_Exact (EM=1)": [
+    {
+      "id": "0001-0001-0004",
+      "question": "Cuộc cách mạng Pháp diễn ra ở đâu?",
+      "gold_answers": [
+        "Paris"
+      ],
+      "final_pred": "Paris",
+      "raw_span_pred": "Paris",
+      "null_score_diff": -5.9531,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0002-0008",
+      "question": "Ngoài Paris, còn có thành phố nào được đánh giá là thành phố toàn cầu?",
+      "gold_answers": [
+        "New York, Luân Đôn và Tokyo"
+      ],
+      "final_pred": "New York, Luân Đôn và Tokyo",
+      "raw_span_pred": "New York, Luân Đôn và Tokyo",
+      "null_score_diff": -3.166,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0003-0003",
+      "question": "Tên gọi The City of Lights bắt nguồn từ sự việc gì?",
+      "gold_answers": [
+        "cuối thế kỷ 17, trung tướng cảnh sát đầu tiên của Paris Gabriel Nicolas de La Reynie ra lệnh thắp sáng những khu vực công cộng nhiều tệ nạn của thành phố"
+      ],
+      "final_pred": "cuối thế kỷ 17, trung tướng cảnh sát đầu tiên của Paris Gabriel Nicolas de La Reynie ra lệnh thắp sáng những khu vực công cộng nhiều tệ nạn của thành phố",
+      "raw_span_pred": "cuối thế kỷ 17, trung tướng cảnh sát đầu tiên của Paris Gabriel Nicolas de La Reynie ra lệnh thắp sáng những khu vực công cộng nhiều tệ nạn của thành phố",
+      "null_score_diff": -4.3516,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0003-0005",
+      "question": "Người dân trên thế giới thường gọi Paris với tên khác là gì?",
+      "gold_answers": [
+        "Kinh đô ánh sáng"
+      ],
+      "final_pred": "Kinh đô ánh sáng",
+      "raw_span_pred": "Kinh đô ánh sáng",
+      "null_score_diff": -2.1348,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0006-0002",
+      "question": "Công trình nào nằm trên đỉnh Montmartre?",
+      "gold_answers": [
+        "nhà thờ Saint-Pierre"
+      ],
+      "final_pred": "nhà thờ Saint-Pierre",
+      "raw_span_pred": "nhà thờ Saint-Pierre",
+      "null_score_diff": -6.4121,
+      "f1": 1.0
+    }
+  ],
+  "HasAns_Partial (0<F1<1)": [
+    {
+      "id": "0001-0001-0006",
+      "question": "Paris là một thành phố quan trọng của nước Pháp bắt đầu từ thời gian nào?",
+      "gold_answers": [
+        "thế kỷ 10"
+      ],
+      "final_pred": "Vào thế kỷ 10",
+      "raw_span_pred": "Vào thế kỷ 10",
+      "null_score_diff": -1.8574,
+      "f1": 0.8571
+    },
+    {
+      "id": "0001-0001-0007",
+      "question": "Vị trí địa lý của Paris có gì đặc biệt?",
+      "gold_answers": [
+        "nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông",
+        "điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có"
+      ],
+      "final_pred": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có",
+      "raw_span_pred": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có",
+      "null_score_diff": -5.9844,
+      "f1": 0.9434
+    },
+    {
+      "id": "0001-0002-0002",
+      "question": "Người ta đến với Paris vì điều gì?",
+      "gold_answers": [
+        "Sự nhộn nhịp, các công trình kiến trúc và không khí nghệ sĩ"
+      ],
+      "final_pred": "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch",
+      "raw_span_pred": "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch",
+      "null_score_diff": -2.9375,
+      "f1": 0.0889
+    },
+    {
+      "id": "0001-0004-0002",
+      "question": "Hai thành phố nào được gọi là thành phố của tình yêu?",
+      "gold_answers": [
+        "Venezia, Paris"
+      ],
+      "final_pred": "Paris",
+      "raw_span_pred": "Paris",
+      "null_score_diff": -4.3555,
+      "f1": 0.6667
+    },
+    {
+      "id": "0001-0005-0001",
+      "question": "Nguồn gốc tên gọi Paname bắt nguồn từ đâu?",
+      "gold_answers": [
+        "những chiếc mũ panama",
+        "từ đầu thế kỷ 20 khi những chiếc mũ panama phổ biến"
+      ],
+      "final_pred": "các công nhân đào con kênh Panama",
+      "raw_span_pred": "các công nhân đào con kênh Panama",
+      "null_score_diff": -4.3867,
+      "f1": 0.1818
+    }
+  ],
+  "HasAns_WrongSpan (F1=0, pred!='')": [
+    {
+      "id": "0001-0002-0001",
+      "question": "Điều gì đã nói lên Paris là thành phố lý tưởng để khách du lịch?",
+      "gold_answers": [
+        "Kinh đô ánh sáng",
+        "mỗi năm có đến 30 triệu khách nước ngoài"
+      ],
+      "final_pred": "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO...",
+      "raw_span_pred": "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO...",
+      "null_score_diff": -1.3789,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0003-0002",
+      "question": "Kinh đô ánh sáng dịch từ tiếng Pháp sang tiếng Anh chính xác là gì?",
+      "gold_answers": [
+        "The City of Lights",
+        "Thành phố ánh sáng"
+      ],
+      "final_pred": "Ville lumière",
+      "raw_span_pred": "Ville lumière",
+      "null_score_diff": -3.0156,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0005-0003",
+      "question": "Ngoại trừ cái tên Paname, Paris còn có tên gọi khác là gì?",
+      "gold_answers": [
+        "Pantruche"
+      ],
+      "final_pred": "Paname",
+      "raw_span_pred": "Paname",
+      "null_score_diff": -1.3047,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0007-0001",
+      "question": "Cách giới hạn nội ô Paris được thay đổi thế nào sau khoảng 150 năm tính từ ngày bức tường thành Thiers được sử dụng cho việc này?",
+      "gold_answers": [
+        "phân định với ngoại ô bằng các đại lộ vành đai dài 35 km"
+      ],
+      "final_pred": "Tới năm 1860, một số hạt và quận xung quanh được sát nhập vào thành phố",
+      "raw_span_pred": "Tới năm 1860, một số hạt và quận xung quanh được sát nhập vào thành phố",
+      "null_score_diff": -3.1953,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0007-0003",
+      "question": "Ngày nay, muốn từ nội ô sang ngoại ô Paris, ta thường phải băng qua đâu?",
+      "gold_answers": [
+        "các đại lộ vành đai",
+        "các đại lộ vành đai dài 35 km"
+      ],
+      "final_pred": "sân bay trực thăng Issy-les-Moulineaux",
+      "raw_span_pred": "sân bay trực thăng Issy-les-Moulineaux",
+      "null_score_diff": -1.3359,
+      "f1": 0.0
+    }
+  ],
+  "HasAns_FalseAbstain (bỏ qua câu có đáp án)": [
+    {
+      "id": "0001-0001-0001",
+      "question": "Paris đạt được thành quả gì sau khoảng 4 thế kỷ tính từ ngày Cách mạng Pháp diễn ra?",
+      "gold_answers": [
+        "trở thành một trong những trung tâm văn hóa của thế giới, thủ đô của nghệ thuật và giải trí"
+      ],
+      "final_pred": "",
+      "raw_span_pred": "Paris trở thành một trong những trung tâm của châu Âu về giáo dục và nghệ thuật",
+      "null_score_diff": 2.4619,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0001-0003",
+      "question": "Kinh tế xung quanh kinh đô ánh sáng mạnh về gì?",
+      "gold_answers": [
+        "giáo dục và nghệ thuật",
+        "nông nghiệp"
+      ],
+      "final_pred": "",
+      "raw_span_pred": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có",
+      "null_score_diff": 10.2959,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0001-0005",
+      "question": "Kinh đô ánh sáng nổi tiếng về lĩnh vực gì?",
+      "gold_answers": [
+        "nghệ thuật và giải trí",
+        "trung tâm văn hóa của thế giới, thủ đô của nghệ thuật và giải trí"
+      ],
+      "final_pred": "",
+      "raw_span_pred": "nghệ thuật và giải trí",
+      "null_score_diff": -0.7207,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0002-0005",
+      "question": "Kinh đô ánh sáng nổi tiếng như thế nào trong lĩnh vực thời trang mua sắm?",
+      "gold_answers": [
+        "Thành phố còn được xem như kinh đô của thời trang cao cấp với nhiều khu phố xa xỉ cùng các trung tâm thương mại lớn",
+        "kinh đô của thời trang cao cấp với nhiều khu phố xa xỉ cùng các trung tâm thương mại lớn"
+      ],
+      "final_pred": "",
+      "raw_span_pred": "Thành phố còn được xem như kinh đô của thời trang cao cấp với nhiều khu phố xa xỉ cùng các trung tâm thương mại lớn",
+      "null_score_diff": 1.29,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0002-0006",
+      "question": "Điều gì đã khiến Paris trở thành nơi trung chuyển trên toàn cầu?",
+      "gold_answers": [
+        "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch",
+        "nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch"
+      ],
+      "final_pred": "",
+      "raw_span_pred": "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch",
+      "null_score_diff": -0.4629,
+      "f1": 0.0
+    }
+  ],
+  "NoAns_CorrectAbstain (từ chối đúng)": [
+    {
+      "id": "0001-0001-0002",
+      "question": "Vị trí địa lý của Pháp có gì đặc biệt?",
+      "gold_answers": [],
+      "final_pred": "",
+      "raw_span_pred": "Paris nằm ở điểm gặp nhau của các hành trình thương mại đường bộ và đường sông, và là trung tâm của một vùng nông nghiệp giàu có",
+      "null_score_diff": 0.1328,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0002-0003",
+      "question": "Điều gì đã nói lên New York là thành phố lý tưởng để khách du lịch?",
+      "gold_answers": [],
+      "final_pred": "",
+      "raw_span_pred": "Paris",
+      "null_score_diff": 5.0693,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0002-0004",
+      "question": "Điều gì đã khiến toàn cầu trở thành nơi trung chuyển trên Paris?",
+      "gold_answers": [],
+      "final_pred": "",
+      "raw_span_pred": "Là nơi đặt trụ sở chính của các tổ chức quốc tế như OECD, UNESCO... cộng với những hoạt động đa dạng về tài chính, kinh doanh, chính trị và du lịch",
+      "null_score_diff": 4.8463,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0005-0002",
+      "question": "Nguồn gốc tên gọi Mỹ bắt nguồn từ đâu?",
+      "gold_answers": [],
+      "final_pred": "",
+      "raw_span_pred": "các công nhân đào con kênh Panama",
+      "null_score_diff": 8.6133,
+      "f1": 1.0
+    },
+    {
+      "id": "0001-0007-0002",
+      "question": "Năm 1844, ngoại ô và nội ô Paris được sát nhập bằng gì?",
+      "gold_answers": [],
+      "final_pred": "",
+      "raw_span_pred": "các đại lộ vành đai dài 35 km",
+      "null_score_diff": 5.7998,
+      "f1": 1.0
+    }
+  ],
+  "NoAns_FalseAnswer (trả lời bừa câu NoAns)": [
+    {
+      "id": "0001-0003-0004",
+      "question": "Tên gọi Pháp bắt nguồn từ sự việc gì?",
+      "gold_answers": [],
+      "final_pred": "cuối thế kỷ 17, trung tướng cảnh sát đầu tiên của Paris Gabriel Nicolas de La Reynie ra lệnh thắp sáng những khu vực công cộng nhiều tệ nạn của thành phố",
+      "raw_span_pred": "cuối thế kỷ 17, trung tướng cảnh sát đầu tiên của Paris Gabriel Nicolas de La Reynie ra lệnh thắp sáng những khu vực công cộng nhiều tệ nạn của thành phố",
+      "null_score_diff": -2.5684,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0004-0003",
+      "question": "Thành phố nào được gọi là thành phố của Hai tình yêu?",
+      "gold_answers": [],
+      "final_pred": "Paris",
+      "raw_span_pred": "Paris",
+      "null_score_diff": -4.5781,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0006-0001",
+      "question": "Con sông nào nằm phía nam Paris?",
+      "gold_answers": [],
+      "final_pred": "sông Seine",
+      "raw_span_pred": "sông Seine",
+      "null_score_diff": -2.9844,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0006-0005",
+      "question": "Hai đảo nằm giữa Seine trên dòng sông Paris có tên là gì?",
+      "gold_answers": [],
+      "final_pred": "Île de la Cité ở phía tây và Île Saint-Louis ở phía đông",
+      "raw_span_pred": "Île de la Cité ở phía tây và Île Saint-Louis ở phía đông",
+      "null_score_diff": -2.6582,
+      "f1": 0.0
+    },
+    {
+      "id": "0001-0006-0007",
+      "question": "Công trình nào nằm dưới đỉnh Montmartre?",
+      "gold_answers": [],
+      "final_pred": "nhà thờ Saint-Pierre",
+      "raw_span_pred": "nhà thờ Saint-Pierre",
+      "null_score_diff": -6.7383,
+      "f1": 0.0
+    }
+  ]
+}

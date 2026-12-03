@@ -75,7 +75,7 @@ def convert_samples_to_features(
 ) -> List[Dict]:
     """
     Biến đổi danh sách mẫu dữ liệu QA thành danh sách các cửa sổ đặc trưng (features).
-    Tham số use_sliding_window cho phép bật/tắt cửa sổ trượt để phục vụ luôn Thí nghiệm Ablation E2 ở Tuần 4.
+    Tham số use_sliding_window cho phép bật/tắt cửa sổ trượt để phục vụ Thí nghiệm Ablation E2.
     """
     features = []
 
@@ -101,10 +101,13 @@ def convert_samples_to_features(
         input_ids_list = tokenized["input_ids"]
         attn_mask_list = tokenized["attention_mask"]
         offsets_list = tokenized["offset_mapping"]
+        token_type_ids_list = tokenized.get("token_type_ids")
         if not use_sliding_window:
             input_ids_list = [input_ids_list]
             attn_mask_list = [attn_mask_list]
             offsets_list = [offsets_list]
+            if token_type_ids_list is not None:
+                token_type_ids_list = [token_type_ids_list]
 
         for win_idx in range(len(input_ids_list)):
             input_ids = input_ids_list[win_idx]
@@ -131,6 +134,8 @@ def convert_samples_to_features(
                 "attention_mask": attention_mask,
                 "cls_index": cls_index,
             }
+            if token_type_ids_list is not None:
+                feature["token_type_ids"] = token_type_ids_list[win_idx]
 
             if is_training:
                 # Chuẩn hóa việc lấy danh sách text và answer_start từ cả dict lẫn list
@@ -197,6 +202,8 @@ class ViQuADDataset(Dataset):
             "input_ids": torch.tensor(feat["input_ids"], dtype=torch.long),
             "attention_mask": torch.tensor(feat["attention_mask"], dtype=torch.long),
         }
+        if "token_type_ids" in feat:
+            item["token_type_ids"] = torch.tensor(feat["token_type_ids"], dtype=torch.long)
         if self.is_training:
             item["start_positions"] = torch.tensor(feat["start_positions"], dtype=torch.long)
             item["end_positions"] = torch.tensor(feat["end_positions"], dtype=torch.long)

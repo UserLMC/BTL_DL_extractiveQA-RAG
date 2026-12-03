@@ -1,24 +1,25 @@
 import argparse
 import inspect
 import json
+import math
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List
-from transformers.trainer_utils import get_last_checkpoint
-import math
+from typing import Dict, List, Optional, Tuple
 
-# Hỗ trợ chạy cả `python -m qa.train` lẫn `python qa/train.py`
 ROOT_DIR = str(Path(__file__).resolve().parent.parent)
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
+import numpy as np
 import torch
+from torch.utils.data import DataLoader
 from torch.utils.tensorboard import SummaryWriter
 from transformers import (
     AutoModelForQuestionAnswering,
     AutoTokenizer,
     Trainer,
+    TrainerCallback,
     TrainingArguments,
     set_seed,
 )
@@ -40,331 +41,366 @@ def load_jsonl(path: str) -> List[Dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def save_detailed_predictions(
-    samples: List[Dict],
-    raw_preds: Dict[str, str],
-    final_preds: Dict[str, str],
-    null_diffs: Dict[str, float],
-    output_path: str,
-) -> None:
-    """Lưu chi tiết dự đoán từng mẫu trên tập test để chạy error_analysis.py."""
+def _ddp_barrier() -> None:
+    """Đồng bộ các process khi chạy đa GPU DDP (no-op trên 1 GPU / DataParallel)."""
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        torch.distributed.barrier()
+
+
+def predict_logits(
+    model, dataset: ViQuADDataset, batch_size: int = 32
+) -> Tuple[np.ndarray, np.ndarray, Optional[float]]:
+    """
+    Suy luận lấy (start_logits, end_logits, avg_loss) trong 1 lần forward duy nhất.
+    - Hỗ trợ cả `token_type_ids` (mBERT, ELECTRA, DeBERTa...).
+    - Nếu dataset có `start_positions`/`end_positions`, tính kèm luôn `avg_loss`.
+    """
+    unwrapped = model.module if hasattr(model, "module") else model
+    was_training = unwrapped.training
+    device = next(unwrapped.parameters()).device
+    unwrapped.eval()
+
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
+    starts, ends = [], []
+    loss_sum, n_samples = 0.0, 0
+
+    with torch.no_grad():
+        for batch in loader:
+            model_inputs = {
+                "input_ids": batch["input_ids"].to(device),
+                "attention_mask": batch["attention_mask"].to(device),
+            }
+            if "token_type_ids" in batch:
+                model_inputs["token_type_ids"] = batch["token_type_ids"].to(device)
+            if "start_positions" in batch and "end_positions" in batch:
+                model_inputs["start_positions"] = batch["start_positions"].to(device)
+                model_inputs["end_positions"] = batch["end_positions"].to(device)
+
+            with torch.amp.autocast(device_type="cuda", enabled=(device.type == "cuda")):
+                out = unwrapped(**model_inputs)
+
+            starts.append(out.start_logits.float().cpu().numpy())
+            ends.append(out.end_logits.float().cpu().numpy())
+            if out.loss is not None:
+                bs = int(model_inputs["input_ids"].size(0))
+                loss_sum += float(out.loss.item()) * bs
+                n_samples += bs
+
+    if was_training:
+        unwrapped.train()
+
+    avg_loss = round(loss_sum / n_samples, 4) if n_samples > 0 else None
+    return np.concatenate(starts, axis=0), np.concatenate(ends, axis=0), avg_loss
+
+
+class SaveBestByValF1Callback(TrainerCallback):
+    """
+    Cuối mỗi epoch: chạy 1 lần forward duy nhất lấy cả eval_loss lẫn logits,
+    chấm Val EM / F1 + chọn ngưỡng null và lưu `best_model/` khi Val F1 đạt đỉnh mới.
+    """
+
+    def __init__(self, tokenizer, val_samples, val_features, val_dataset, output_dir, tb_dir, args):
+        self.tokenizer = tokenizer
+        self.val_samples = val_samples
+        self.val_features = val_features
+        self.val_dataset = val_dataset
+        self.best_model_dir = os.path.join(output_dir, "best_model")
+        self.history_path = os.path.join(output_dir, "epoch_history.json")
+        self.tb_dir = tb_dir
+        self.args = args
+        self.best_f1 = -1.0
+        self.best_epoch = 0.0
+        self.history: List[Dict] = []
+
+    def on_epoch_end(self, args, state, control, model=None, **kwargs):
+        _ddp_barrier()
+        if state.is_world_process_zero and model is not None:
+            start_l, end_l, eval_loss = predict_logits(
+                model, self.val_dataset, batch_size=self.args.batch_size * 2
+            )
+            preds, diffs, _ = postprocess_qa_predictions(
+                self.val_samples, self.val_features, (start_l, end_l),
+                n_best_size=self.args.n_best_size,
+                max_answer_length=self.args.max_answer_length,
+            )
+            best_th, _ = find_best_null_threshold(self.val_samples, preds, diffs)
+            val_m = evaluate_qa(self.val_samples, preds, diffs, null_threshold=best_th)
+
+            epoch = round(float(state.epoch or 0.0), 2)
+            step = int(state.global_step)
+            is_best = val_m["F1"] > self.best_f1
+            print(
+                f"\n[Epoch {epoch:.1f}] eval_loss={eval_loss} | "
+                f"Val EM={val_m['EM']:.2f} | Val F1={val_m['F1']:.2f} | "
+                f"HasAns_F1={val_m.get('HasAns_F1', 0):.2f} | NoAns_EM={val_m.get('NoAns_EM', 0):.2f} | "
+                f"tau={best_th:+.4f}" + (" *BEST*" if is_best else "")
+            )
+
+            # Ghi trực tiếp eval_loss & các chỉ số Val QA lên TensorBoard
+            writer = SummaryWriter(log_dir=self.tb_dir)
+            if eval_loss is not None:
+                writer.add_scalar("val/eval_loss", eval_loss, step)
+            for key in ("EM", "F1", "HasAns_F1", "NoAns_EM"):
+                if key in val_m:
+                    writer.add_scalar(f"val/{key}", val_m[key], step)
+            writer.add_scalar("val/tau", float(best_th), step)
+            writer.close()
+
+            self.history.append({
+                "epoch": epoch,
+                "global_step": step,
+                "eval_loss": eval_loss,
+                "best_null_threshold": round(best_th, 6),
+                "val_metrics_tuned": val_m,
+            })
+            with open(self.history_path, "w", encoding="utf-8") as f:
+                json.dump(self.history, f, ensure_ascii=False, indent=2)
+
+            if is_best:
+                self.best_f1 = val_m["F1"]
+                self.best_epoch = epoch
+                unwrapped = model.module if hasattr(model, "module") else model
+                os.makedirs(self.best_model_dir, exist_ok=True)
+                unwrapped.save_pretrained(self.best_model_dir)
+                self.tokenizer.save_pretrained(self.best_model_dir)
+                print(f"[INFO] Đã lưu best_model (Val F1={self.best_f1:.2f}) -> {self.best_model_dir}")
+
+        _ddp_barrier()
+        return control
+
+
+def save_detailed_predictions(samples, raw_preds, final_preds, null_diffs, output_path: str) -> None:
+    """Lưu dự đoán từng câu trên tập Test để chạy qa/error_analysis.py."""
     records = []
     for s in samples:
         qid = str(s["id"])
         is_imp = bool(s.get("is_impossible", False))
-        raw_ans = s.get("answers", {})
-        if isinstance(raw_ans, dict):
-            golds = [t for t in raw_ans.get("text", []) if normalize_answer(t)]
-        elif isinstance(raw_ans, list):
-            golds = [a["text"] for a in raw_ans if normalize_answer(a.get("text", ""))]
-        else:
-            golds = []
-        if is_imp or not golds:
-            golds = []
-
-        pred_final = final_preds.get(qid, "")
-        records.append(
-            {
-                "id": qid,
-                "question": s["question"],
-                "context": s["context"],
-                "is_impossible": is_imp or (len(golds) == 0),
-                "gold_answers": golds,
-                "raw_span_pred": raw_preds.get(qid, ""),
-                "final_pred": pred_final,
-                "null_score_diff": round(null_diffs.get(qid, 0.0), 4),
-                "em": metric_max_over_ground_truths(compute_exact, pred_final, golds),
-                "f1": round(metric_max_over_ground_truths(compute_f1, pred_final, golds), 4),
-            }
-        )
-
+        golds = [] if is_imp else [t for t in s.get("answers", {}).get("text", []) if normalize_answer(t)]
+        pred = final_preds.get(qid, "")
+        records.append({
+            "id": qid,
+            "question": s["question"],
+            "context": s["context"],
+            "is_impossible": is_imp or not golds,
+            "gold_answers": golds,
+            "raw_span_pred": raw_preds.get(qid, ""),
+            "final_pred": pred,
+            "null_score_diff": round(null_diffs.get(qid, 0.0), 4),
+            "em": metric_max_over_ground_truths(compute_exact, pred, golds),
+            "f1": round(metric_max_over_ground_truths(compute_f1, pred, golds), 4),
+        })
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
 
 
-def log_qa_metrics_to_tensorboard(
-    tb_run_dir: str,
-    args: argparse.Namespace,
-    best_threshold: float,
-    val_metrics_0: Dict[str, float],
-    val_metrics_tuned: Dict[str, float],
-    test_metrics: Dict[str, float],
-    global_step: int,
-) -> None:
-    """Ghi toàn bộ chỉ số QA (EM, F1, HasAns, NoAns) và HParams lên TensorBoard."""
-    writer = SummaryWriter(log_dir=tb_run_dir)
-
-    writer.add_scalar("qa_val_thresh0/EM", val_metrics_0.get("EM", 0.0), global_step)
-    writer.add_scalar("qa_val_thresh0/F1", val_metrics_0.get("F1", 0.0), global_step)
-
-    for key in ["EM", "F1", "HasAns_EM", "HasAns_F1", "NoAns_EM", "NoAns_F1"]:
-        if key in val_metrics_tuned:
-            writer.add_scalar(f"qa_val_tuned/{key}", val_metrics_tuned[key], global_step)
-        if test_metrics and key in test_metrics:
-            writer.add_scalar(f"qa_test/{key}", test_metrics[key], global_step)
-
-    writer.add_scalar("qa_val_tuned/best_null_threshold", best_threshold, global_step)
-
-    # Lưu bảng HParams để so sánh trực quan các run trong tab HPARAMS của TensorBoard
-    hparam_dict = {
-        "model_name": str(args.model_name),
-        "lr": float(args.lr),
-        "epochs": int(args.epochs),
-        "max_len": int(args.max_len),
-        "stride": int(args.stride),
-        "eff_batch_size": int(args.batch_size * args.grad_accum),
-        "debug_fraction": float(args.debug_fraction),
-    }
-    metric_dict = {
-        "hparam/val_EM": float(val_metrics_tuned.get("EM", 0.0)),
-        "hparam/val_F1": float(val_metrics_tuned.get("F1", 0.0)),
-        "hparam/best_null_threshold": float(best_threshold),
-    }
-    if test_metrics:
-        metric_dict["hparam/test_EM"] = float(test_metrics.get("EM", 0.0))
-        metric_dict["hparam/test_F1"] = float(test_metrics.get("F1", 0.0))
-
-    writer.add_hparams(hparam_dict, metric_dict, run_name=".")
-    writer.flush()
-    writer.close()
-
-
 def main():
     parser = argparse.ArgumentParser(description="Fine-tune XLM-R cho Extractive QA (UIT-ViQuAD 2.0)")
-    parser.add_argument("--model_name", type=str, default="xlm-roberta-base")
+    parser.add_argument("--model_name", type=str, default=None, help="Mặc định xlm-roberta-base (hoặc best_model khi --eval_only)")
     parser.add_argument("--train_file", type=str, default="data/processed/train.jsonl")
     parser.add_argument("--val_file", type=str, default="data/processed/val.jsonl")
     parser.add_argument("--test_file", type=str, default="data/processed/test.jsonl")
-    parser.add_argument("--output_dir", type=str, default="outputs/xlmr_baseline")
+    parser.add_argument("--output_dir", type=str, default="outputs/xlmr_v2")
+    parser.add_argument("--log_dir", type=str, default="logs/tensorboard")
+    parser.add_argument("--run_name", type=str, default=None)
 
-    # Thư mục lưu log TensorBoard chung cho tất cả các run
-    parser.add_argument(
-        "--log_dir",
-        type=str,
-        default="logs/tensorboard",
-        help="Thư mục gốc lưu log TensorBoard (mỗi run sẽ tạo 1 thư mục con bên trong)",
-    )
-    parser.add_argument(
-        "--run_name",
-        type=str,
-        default=None,
-        help="Tên run hiển thị trên TensorBoard (mặc định tự tạo theo siêu tham số)",
-    )
-
-    # Siêu tham số theo kế hoạch
+    # Siêu tham số huấn luyện
     parser.add_argument("--max_len", type=int, default=384)
     parser.add_argument("--stride", type=int, default=128)
     parser.add_argument("--lr", type=float, default=3e-5)
-    parser.add_argument("--epochs", type=int, default=3)
-    parser.add_argument("--batch_size", type=int, default=8, help="Batch size mỗi GPU")
-    parser.add_argument("--grad_accum", type=int, default=4, help="8 * 4 = batch hiệu dụng 32")
+    parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--batch_size", type=int, default=8)
+    parser.add_argument("--grad_accum", type=int, default=2, help="Batch hiệu dụng = batch_size * grad_accum (8*2=16)")
     parser.add_argument("--weight_decay", type=float, default=0.01)
     parser.add_argument("--warmup_ratio", type=float, default=0.1)
+    parser.add_argument("--lr_scheduler_type", type=str, default="cosine")
     parser.add_argument("--seed", type=int, default=42)
 
-    # Tham số debug & postprocess
-    parser.add_argument("--debug_fraction", type=float, default=1.0, help="Đặt 0.1 để chạy thử 10% dữ liệu")
+    # Hậu xử lý & ablation
     parser.add_argument("--n_best_size", type=int, default=20)
-    parser.add_argument("--max_answer_length", type=int, default=50)
+    parser.add_argument("--max_answer_length", type=int, default=80)
+    parser.add_argument("--no_sliding_window", action="store_true", help="Tắt cửa sổ trượt (Ablation E2)")
+    parser.add_argument("--grad_checkpointing", action="store_true", help="Tiết kiệm VRAM khi chạy bản large")
+    parser.add_argument("--debug_fraction", type=float, default=1.0)
     parser.add_argument("--logging_steps", type=int, default=50)
-    parser.add_argument("--eval_only", action="store_true", help="Chỉ đánh giá từ checkpoint tại --model_name")
+    parser.add_argument("--eval_only", action="store_true")
     args = parser.parse_args()
 
     set_seed(args.seed)
     os.makedirs(args.output_dir, exist_ok=True)
+    best_model_dir = os.path.join(args.output_dir, "best_model")
 
-    # Tự đặt tên run rõ ràng để dễ phân biệt trên TensorBoard
-    if args.run_name:
-        run_name = args.run_name
-    else:
-        frac_tag = f"_dbg{int(args.debug_fraction * 100)}pct" if args.debug_fraction < 1.0 else ""
-        run_name = f"xlmr_lr{args.lr}_ep{args.epochs}_len{args.max_len}_s{args.stride}{frac_tag}"
+    # Tránh đánh giá nhầm backbone gốc chưa fine-tune khi chạy --eval_only
+    if args.model_name is None:
+        if args.eval_only:
+            if not os.path.isdir(best_model_dir):
+                raise ValueError(
+                    f"Chế độ --eval_only không tìm thấy {best_model_dir}. "
+                    "Hãy truyền rõ --model_name tới thư mục checkpoint cần đánh giá."
+                )
+            args.model_name = best_model_dir
+            print(f"[INFO] --eval_only: tự động nạp checkpoint tại {best_model_dir}")
+        else:
+            args.model_name = "xlm-roberta-base"
 
-    tb_run_dir = os.path.join(args.log_dir, run_name)
-    os.makedirs(tb_run_dir, exist_ok=True)
-
-    print(f"[INFO] Run name: {run_name}")
-    print(f"[INFO] TensorBoard log dir: {tb_run_dir}")
-    print(f"[INFO] Nạp tokenizer và model: {args.model_name}")
+    use_sw = not args.no_sliding_window
+    run_name = args.run_name or f"xlmr_lr{args.lr}_ep{args.epochs}_len{args.max_len}"
+    tb_dir = os.path.join(args.log_dir, run_name)
+    os.makedirs(tb_dir, exist_ok=True)
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name)
     model = AutoModelForQuestionAnswering.from_pretrained(args.model_name)
 
     # 1. Nạp dữ liệu
-    train_samples = load_jsonl(args.train_file)
+    train_samples = load_jsonl(args.train_file) if not args.eval_only else []
     val_samples = load_jsonl(args.val_file)
     test_samples = load_jsonl(args.test_file) if os.path.exists(args.test_file) else []
-
     if 0.0 < args.debug_fraction < 1.0:
         train_samples = train_samples[: max(10, int(len(train_samples) * args.debug_fraction))]
         val_samples = val_samples[: max(10, int(len(val_samples) * args.debug_fraction))]
-        if test_samples:
-            test_samples = test_samples[: max(10, int(len(test_samples) * args.debug_fraction))]
-        print(f"[DEBUG] Chế độ {args.debug_fraction*100:.0f}%: train={len(train_samples)}, val={len(val_samples)}")
+        test_samples = test_samples[: max(10, int(len(test_samples) * args.debug_fraction))]
 
     # 2. Tiền xử lý sliding window
-    print(f"[INFO] Tiền xử lý dữ liệu (max_len={args.max_len}, stride={args.stride})...")
+    # Lưu ý: qa/preprocess.py luôn mask offset_mapping của câu hỏi về (-1, -1) và sinh cùng số cửa sổ
+    # ở cả is_training=True/False; tách rõ val_ds_eval (is_training=False) cho suy luận cuối cùng.
     val_features = convert_samples_to_features(
-        val_samples, tokenizer, max_len=args.max_len, stride=args.stride, is_training=True
+        val_samples, tokenizer, max_len=args.max_len, stride=args.stride,
+        use_sliding_window=use_sw, is_training=(not args.eval_only),
     )
-    val_dataset_loss = ViQuADDataset(val_features, is_training=True)
-    val_dataset_pred = ViQuADDataset(val_features, is_training=False)
+    val_ds_callback = ViQuADDataset(val_features, is_training=(not args.eval_only))
+    val_ds_pred = ViQuADDataset(val_features, is_training=False)
 
-    train_dataset = None
-    if not args.eval_only:
-        train_features = convert_samples_to_features(
-            train_samples, tokenizer, max_len=args.max_len, stride=args.stride, is_training=True
-        )
-        train_dataset = ViQuADDataset(train_features, is_training=True)
-        print(f"[INFO] Số cửa sổ trượt: train={len(train_features)}, val={len(val_features)}")
-
-    # 3. Cấu hình TrainingArguments với TensorBoard (tương thích cả transformers <5.15 & >=5.15)
-    os.environ["TENSORBOARD_LOGGING_DIR"] = tb_run_dir
-    ta_kwargs = dict(
-        output_dir=args.output_dir,
-        learning_rate=args.lr,
-        num_train_epochs=args.epochs,
-        per_device_train_batch_size=args.batch_size,
-        per_device_eval_batch_size=args.batch_size * 2,
-        gradient_accumulation_steps=args.grad_accum,
-        weight_decay=args.weight_decay,
-        fp16=torch.cuda.is_available(),
-        save_strategy="epoch",
-        load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
-        greater_is_better=False,
-        save_total_limit=1,
-        logging_strategy="steps",
-        logging_steps=args.logging_steps,
-        logging_first_step=True,
-        report_to=["tensorboard"],
-        run_name=run_name,
-        dataloader_num_workers=2 if torch.cuda.is_available() else 0,
-        seed=args.seed,
+    callback = SaveBestByValF1Callback(
+        tokenizer, val_samples, val_features, val_ds_callback, args.output_dir, tb_dir, args
     )
 
-    ta_params = inspect.signature(TrainingArguments.__init__).parameters
-    if "eval_strategy" in ta_params:
-        ta_kwargs["eval_strategy"] = "epoch"
-    else:
-        ta_kwargs["evaluation_strategy"] = "epoch"
-
-    if "logging_dir" in ta_params:
-        ta_kwargs["logging_dir"] = tb_run_dir
-
-    if "warmup_ratio" in ta_params:
-        ta_kwargs["warmup_ratio"] = args.warmup_ratio
-    elif train_dataset is not None and args.warmup_ratio > 0:
-        eff_bs = args.batch_size * args.grad_accum
-        total_steps = math.ceil(len(train_dataset) / eff_bs) * args.epochs
-        ta_kwargs["warmup_steps"] = max(1, round(args.warmup_ratio * total_steps))
-
-    training_args = TrainingArguments(**ta_kwargs)
-
-    trainer = Trainer(
-        model=model,
-        args=training_args,
-        train_dataset=train_dataset,
-        eval_dataset=val_dataset_loss,
-    )
-
-    # 4. Huấn luyện
+    # 3. Huấn luyện (tắt eval_strategy của Trainer để tránh forward tập Val 2 lần mỗi epoch)
     global_step = 0
     if not args.eval_only:
-        
-        last_ckpt = get_last_checkpoint(args.output_dir) if os.path.isdir(args.output_dir) else None
-        if last_ckpt:
-            print(f"[INFO] Phát hiện checkpoint cũ, tiếp tục train từ: {last_ckpt}")
-        train_result = trainer.train(resume_from_checkpoint=last_ckpt)
+        train_features = convert_samples_to_features(
+            train_samples, tokenizer, max_len=args.max_len, stride=args.stride,
+            use_sliding_window=use_sw, is_training=True,
+        )
+        train_ds = ViQuADDataset(train_features, is_training=True)
+        print(f"[INFO] Features: train={len(train_features)}, val={len(val_features)}")
 
+        os.environ["TENSORBOARD_LOGGING_DIR"] = tb_dir
+        ta_kwargs = dict(
+            output_dir=args.output_dir,
+            learning_rate=args.lr,
+            num_train_epochs=args.epochs,
+            per_device_train_batch_size=args.batch_size,
+            gradient_accumulation_steps=args.grad_accum,
+            weight_decay=args.weight_decay,
+            lr_scheduler_type=args.lr_scheduler_type,
+            fp16=torch.cuda.is_available(),
+            gradient_checkpointing=args.grad_checkpointing,
+            save_strategy="no",
+            logging_steps=args.logging_steps,
+            report_to=["tensorboard"],
+            run_name=run_name,
+            dataloader_num_workers=2 if torch.cuda.is_available() else 0,
+            seed=args.seed,
+        )
+        ta_params = inspect.signature(TrainingArguments.__init__).parameters
+        ta_kwargs["eval_strategy" if "eval_strategy" in ta_params else "evaluation_strategy"] = "no"
+        if args.grad_checkpointing and "gradient_checkpointing_kwargs" in ta_params:
+            ta_kwargs["gradient_checkpointing_kwargs"] = {"use_reentrant": False}
+        if "logging_dir" in ta_params:
+            ta_kwargs["logging_dir"] = tb_dir
+        if "warmup_ratio" in ta_params:
+            ta_kwargs["warmup_ratio"] = args.warmup_ratio
+        elif args.warmup_ratio > 0:
+            n_gpu = max(1, torch.cuda.device_count()) if torch.cuda.is_available() else 1
+            total_steps = math.ceil(len(train_ds) / (args.batch_size * args.grad_accum * n_gpu)) * args.epochs
+            ta_kwargs["warmup_steps"] = max(1, round(args.warmup_ratio * total_steps))
+
+        trainer = Trainer(
+            model=model,
+            args=TrainingArguments(**ta_kwargs),
+            train_dataset=train_ds,
+            callbacks=[callback],
+        )
+        train_result = trainer.train()
         global_step = int(train_result.global_step)
-        best_model_dir = os.path.join(args.output_dir, "best_model")
-        trainer.save_model(best_model_dir)
-        tokenizer.save_pretrained(best_model_dir)
-        print(f"[INFO] Đã lưu mô hình tốt nhất tại: {best_model_dir}")
+        _ddp_barrier()
 
-    # 5. Dự đoán trên Validation & tìm ngưỡng null tốt nhất
-    print("[INFO] Đánh giá trên tập Validation và tìm ngưỡng null tối ưu...")
-    val_raw_preds = trainer.predict(val_dataset_pred).predictions
-    val_non_null_preds, val_null_diffs, _ = postprocess_qa_predictions(
-        examples=val_samples,
-        features=val_features,
-        raw_predictions=val_raw_preds,
-        n_best_size=args.n_best_size,
-        max_answer_length=args.max_answer_length,
-    )
+        # Chỉ rank 0 thực hiện đánh giá cuối cùng và ghi file kết quả
+        if int(os.environ.get("RANK", "0")) != 0:
+            return
 
-    val_metrics_default = evaluate_qa(
-        val_samples, val_non_null_preds, val_null_diffs, null_threshold=0.0
-    )
-    best_threshold, _ = find_best_null_threshold(
-        val_samples, val_non_null_preds, val_null_diffs
-    )
-    val_metrics_tuned = evaluate_qa(
-        val_samples, val_non_null_preds, val_null_diffs, null_threshold=best_threshold
-    )
+        if callback.best_f1 < 0:
+            trainer.save_model(best_model_dir)
+            tokenizer.save_pretrained(best_model_dir)
 
-    print(f"[VAL - thresh=0.0]           {val_metrics_default}")
-    print(f"[VAL - best_thresh={best_threshold:.4f}] {val_metrics_tuned}")
+        del trainer, model
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        eval_model = AutoModelForQuestionAnswering.from_pretrained(best_model_dir).to(device)
+    else:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        eval_model = model.to(device)
+
+    # 4. Đánh giá Validation & chốt ngưỡng null tối ưu
+    val_s, val_e, _ = predict_logits(eval_model, val_ds_pred, batch_size=args.batch_size * 2)
+    val_preds, val_diffs, _ = postprocess_qa_predictions(
+        val_samples, val_features, (val_s, val_e),
+        n_best_size=args.n_best_size, max_answer_length=args.max_answer_length,
+    )
+    val_m0 = evaluate_qa(val_samples, val_preds, val_diffs, null_threshold=0.0)
+    best_th, _ = find_best_null_threshold(val_samples, val_preds, val_diffs)
+    val_mt = evaluate_qa(val_samples, val_preds, val_diffs, null_threshold=best_th)
+    print(f"[VAL  tau=0.0]     {val_m0}")
+    print(f"[VAL  tau={best_th:+.4f}] {val_mt}")
 
     summary = {
         "run_name": run_name,
-        "tb_log_dir": tb_run_dir,
+        "tb_log_dir": tb_dir,
         "config": vars(args),
-        "best_null_threshold": best_threshold,
-        "val_metrics_thresh_0": val_metrics_default,
-        "val_metrics_tuned": val_metrics_tuned,
+        "best_epoch": callback.best_epoch if not args.eval_only else None,
+        "best_null_threshold": best_th,
+        "val_metrics_thresh_0": val_m0,
+        "val_metrics_tuned": val_mt,
+        "epoch_history": callback.history if not args.eval_only else [],
     }
 
-    # 6. Đánh giá trên tập Test (dùng ngưỡng null đã chốt trên Validation)
-    test_metrics: Dict[str, float] = {}
+    # 5. Đánh giá Test (dùng ngưỡng null cố định đã chốt trên Validation)
+    summary_name = "eval_metrics_summary.json" if args.eval_only else "metrics_summary.json"
+    pred_name = "eval_test_predictions.json" if args.eval_only else "test_predictions.json"
+
     if test_samples:
-        print("[INFO] Đánh giá trên tập Test bằng ngưỡng null đã chốt trên Validation...")
         test_features = convert_samples_to_features(
-            test_samples, tokenizer, max_len=args.max_len, stride=args.stride, is_training=False
+            test_samples, tokenizer, max_len=args.max_len, stride=args.stride,
+            use_sliding_window=use_sw, is_training=False,
         )
-        test_dataset_pred = ViQuADDataset(test_features, is_training=False)
-        test_raw_preds = trainer.predict(test_dataset_pred).predictions
-        test_non_null_preds, test_null_diffs, _ = postprocess_qa_predictions(
-            examples=test_samples,
-            features=test_features,
-            raw_predictions=test_raw_preds,
-            n_best_size=args.n_best_size,
-            max_answer_length=args.max_answer_length,
+        test_s, test_e, _ = predict_logits(
+            eval_model, ViQuADDataset(test_features, is_training=False), batch_size=args.batch_size * 2
         )
+        test_preds, test_diffs, _ = postprocess_qa_predictions(
+            test_samples, test_features, (test_s, test_e),
+            n_best_size=args.n_best_size, max_answer_length=args.max_answer_length,
+        )
+        test_m = evaluate_qa(test_samples, test_preds, test_diffs, null_threshold=best_th)
+        print(f"[TEST tau={best_th:+.4f}] {test_m}")
+        summary["test_metrics"] = test_m
 
-        test_metrics = evaluate_qa(
-            test_samples, test_non_null_preds, test_null_diffs, null_threshold=best_threshold
-        )
-        print(f"[TEST - thresh={best_threshold:.4f}]    {test_metrics}")
-        summary["test_metrics"] = test_metrics
+        writer = SummaryWriter(log_dir=tb_dir)
+        for key in ("EM", "F1", "HasAns_F1", "NoAns_EM"):
+            if key in test_m:
+                writer.add_scalar(f"test/{key}", test_m[key], global_step)
+        writer.close()
 
-        final_test_preds = apply_null_threshold(
-            test_non_null_preds, test_null_diffs, best_threshold
-        )
+        final_test_preds = apply_null_threshold(test_preds, test_diffs, best_th)
         save_detailed_predictions(
-            samples=test_samples,
-            raw_preds=test_non_null_preds,
-            final_preds=final_test_preds,
-            null_diffs=test_null_diffs,
-            output_path=os.path.join(args.output_dir, "test_predictions.json"),
+            test_samples, test_preds, final_test_preds, test_diffs,
+            os.path.join(args.output_dir, pred_name),
         )
 
-    # 7. Ghi chỉ số QA & HParams vào TensorBoard
-    log_qa_metrics_to_tensorboard(
-        tb_run_dir=tb_run_dir,
-        args=args,
-        best_threshold=best_threshold,
-        val_metrics_0=val_metrics_default,
-        val_metrics_tuned=val_metrics_tuned,
-        test_metrics=test_metrics,
-        global_step=global_step,
-    )
-
-    with open(os.path.join(args.output_dir, "metrics_summary.json"), "w", encoding="utf-8") as f:
+    out_summary = os.path.join(args.output_dir, summary_name)
+    with open(out_summary, "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
-    print(f"[DONE] Kết quả: {args.output_dir}/metrics_summary.json")
-    print(f"[DONE] Xem TensorBoard: tensorboard --logdir {args.log_dir}")
+    print(f"[DONE] Đã lưu kết quả tại: {out_summary}")
 
 
 if __name__ == "__main__":

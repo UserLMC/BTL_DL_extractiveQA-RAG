@@ -23,6 +23,9 @@ wandb/
 docs/
 /*.pdf
 
+# Dữ liệu trọng số lớn
+data/processed/*.json
+
 # Khoá gán nhãn: KHÔNG đẩy lên trước khi cả nhóm gán xong (bỏ dòng này sau 3/12)
 results/hallucination/annotation/key*.csv
 #results/hallucination/annotation/labels/

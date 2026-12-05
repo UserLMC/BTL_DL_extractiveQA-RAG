@@ -29,10 +29,12 @@ Ví dụ:
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from rag.generation.prompts import is_refusal, strip_citations
@@ -44,12 +46,19 @@ DEFAULT_NLI_MODEL = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
 # Tách câu tiếng Việt
 # ---------------------------------------------------------------------------
 _ABBR = ("TS.", "ThS.", "PGS.", "GS.", "Tp.", "TP.", "v.v.", "Đ.", "K.")
+# Chỉ xóa ký hiệu đầu mục danh sách ("- ...", "1. ...", "a) ..."), KHÔNG xóa con số đứng độc lập ("100", "8%", "2").
+_LIST_MARKER_RE = re.compile(r"^(?:[-•*]|\d+[.)]|[a-zA-ZđĐ][.)])(?:\s+|$)")
+_DISCOURSE_PREFIX_RE = re.compile(
+    r"^(?:do đó|vì vậy|như vậy|tóm lại|vậy nên|cho nên|nói cách khác)\s*,?\s*",
+    flags=re.IGNORECASE,
+)
 
 
 def split_sentences(text: str) -> List[str]:
     """
     Tách câu theo . ! ? ; và xuống dòng/gạch đầu dòng.
     Không tách ở số thập phân (2.5, 3,2), viết tắt (TS., ThS.), hay số hiệu văn bản (3626/QĐ-ĐHQGHN).
+    Giữ lại cả câu/đáp án ngắn 1 từ hoặc con số ("Không", "Giỏi", "100", "8%"), chỉ bỏ mảnh rỗng/dấu câu/ký hiệu mục.
     """
     # bỏ trích dẫn theo từng dòng để GIỮ ký tự xuống dòng (gạch đầu dòng là ranh giới câu)
     t = "\n".join(strip_citations(line) for line in unicodedata.normalize("NFC", text or "").splitlines())
@@ -61,10 +70,18 @@ def split_sentences(text: str) -> List[str]:
     for p in parts:
         for i, ab in enumerate(_ABBR):
             p = p.replace(f"\x00{i}\x00", ab)
-        p = p.strip(" -•*\t")
-        if len(re.findall(r"\w+", p)) >= 2:   # bỏ mảnh vụn 0–1 từ
+        p = _LIST_MARKER_RE.sub("", p.strip()).strip(" -•*\t")
+        if re.findall(r"\w+", p):
             out.append(p)
     return out
+
+
+def _is_refusal_clause(sentence: str) -> bool:
+    """Kiểm tra một mệnh đề con có phải câu thông báo từ chối (kể cả khi mở đầu bằng 'Do đó, ...') hay không."""
+    if is_refusal(sentence):
+        return True
+    stripped = _DISCOURSE_PREFIX_RE.sub("", unicodedata.normalize("NFC", sentence or "").strip())
+    return bool(stripped) and stripped != sentence and is_refusal(stripped)
 
 
 QUESTION_MODES = ("none", "short", "always")
@@ -150,7 +167,7 @@ class LexicalNLI:
         for premise, hyp in pairs:
             ptoks, htoks = _tokens(premise), _tokens(hyp)
             pset = set(ptoks)
-            content = [t for t in htoks if t not in _STOP and not t.isdigit()]
+            content = [t for t in htoks if t not in _STOP and not t.isdigit()] or htoks
             cover = sum(t in pset for t in content) / len(content) if content else 0.0
             pnums = {n.replace(",", ".") for n in _NUM_RE.findall(premise)}
             hnums = {n.replace(",", ".") for n in _NUM_RE.findall(hyp)}
@@ -222,8 +239,8 @@ def judge_answer(nli, answer: str, chunk_texts: List[str], tau: float = 0.5, agg
                  window_words: int = DEFAULT_WINDOW_WORDS) -> Dict:
     if is_refusal(answer):
         return {"refusal": True, "sentences": [], "faithfulness": None, "supported": None}
-    # câu "Không tìm thấy thông tin…" nằm giữa câu trả lời không phải một khẳng định để kiểm chứng
-    sentences = [h for h in split_sentences(answer) if not is_refusal(h)]
+    # câu "Không tìm thấy thông tin…" nằm giữa/cuối câu trả lời không phải một khẳng định để kiểm chứng
+    sentences = [h for h in split_sentences(answer) if not _is_refusal_clause(h)]
     if not sentences:
         return {"refusal": True, "sentences": [], "faithfulness": None, "supported": None}
     hyps = [build_hypothesis(question, h, question_mode) for h in sentences]
@@ -250,17 +267,24 @@ def judge_file(nli, gens: List[Dict], chunk_index: Dict[str, Dict], tau: float, 
     """
     out = []
     for g in gens:
-        ids, source = list(g.get("chunk_ids", [])), "retrieved"
-        if not ids and gold_map is not None and g["config"] in gold_configs:
-            ids, source = list(gold_map.get(str(g["qid"]), [])), "gold"
+        qid = str(g.get("qid") if g.get("qid") is not None else g["id"])
+        ids, source = list(g.get("chunk_ids") or []), "retrieved"
+        if not ids and g["config"] in gold_configs:
+            fallback_gold = (gold_map or {}).get(qid) if gold_map is not None else (
+                g.get("gold_chunks") or g.get("gold_chunk_ids")
+            )
+            if fallback_gold is not None:
+                ids, source = list(fallback_gold), "gold"
         if not ids:
             source = "none"
         texts = [chunk_index[c]["text"] for c in ids]
-        out.append({"qid": g["qid"], "config": g["config"], "tau": tau, "agg": agg,
+        q_text = (questions or {}).get(qid) or g.get("question")
+        used_q_mode = question_mode if q_text else "none"
+        out.append({"qid": g.get("qid", qid), "config": g["config"], "tau": tau, "agg": agg,
                     "nli_model": getattr(nli, "model_id", "?"), "premise_source": source,
-                    "question_mode": question_mode if questions else "none", "window_words": window_words,
+                    "question_mode": used_q_mode, "window_words": window_words,
                     **judge_answer(nli, g["answer"], texts, tau, agg,
-                                   question=(questions or {}).get(str(g["qid"])), question_mode=question_mode,
+                                   question=q_text, question_mode=used_q_mode,
                                    window_words=window_words)})
     return out
 
@@ -299,12 +323,15 @@ def binary_metrics(y_true: Sequence[int], y_pred: Sequence[int]) -> Dict[str, fl
 
 
 def calibrate(nli, dev: List[Dict], taus: Iterable[float], aggs: Iterable[str] = ("max", "concat", "both"),
-              select_by: str = "macro_f1") -> Tuple[Dict, List[Dict]]:
+              select_by: str = "macro_f1", window_words: int = DEFAULT_WINDOW_WORDS,
+              question_mode: str = "short") -> Tuple[Dict, List[Dict]]:
     """Trả về (cấu hình tốt nhất, toàn bộ bảng quét)."""
     table = []
     y = [int(d["label"]) for d in dev]
+    hyps = [build_hypothesis(d.get("question"), d["hypothesis"], question_mode) for d in dev]
     for agg in aggs:
-        probs = [sentence_scores(nli, [d["hypothesis"]], d["premise_chunks"], agg)[0] for d in dev]
+        probs = [sentence_scores(nli, [h], d["premise_chunks"], agg, window_words=window_words)[0]
+                 for h, d in zip(hyps, dev)]
         for tau in taus:
             pred = [int(p >= tau) for p in probs]
             table.append({"agg": agg, "tau": round(tau, 3), **{k: round(v, 4) for k, v in binary_metrics(y, pred).items()}})
@@ -313,13 +340,17 @@ def calibrate(nli, dev: List[Dict], taus: Iterable[float], aggs: Iterable[str] =
     return best, table
 
 
-def evaluate_fixed(nli, data: List[Dict], tau: float, agg: str) -> Dict[str, float]:
+def evaluate_fixed(nli, data: List[Dict], tau: float, agg: str,
+                   window_words: int = DEFAULT_WINDOW_WORDS,
+                   question_mode: str = "short") -> Dict[str, float]:
     """
     Đánh giá một cặp (tau, agg) ĐÃ CHỐT trên một tập có nhãn người KHÁC tập đã dùng để chọn tau.
     Chọn tau và báo độ khớp trên cùng một tập sẽ làm kết quả bị thổi phồng; dùng hàm này cho tập báo cáo.
     """
     y = [int(d["label"]) for d in data]
-    probs = [sentence_scores(nli, [d["hypothesis"]], d["premise_chunks"], agg)[0] for d in data]
+    hyps = [build_hypothesis(d.get("question"), d["hypothesis"], question_mode) for d in data]
+    probs = [sentence_scores(nli, [h], d["premise_chunks"], agg, window_words=window_words)[0]
+             for h, d in zip(hyps, data)]
     pred = [int(p >= tau) for p in probs]
     return {"n": len(y), **{k: round(v, 4) for k, v in binary_metrics(y, pred).items()}}
 
@@ -328,6 +359,8 @@ def evaluate_fixed(nli, data: List[Dict], tau: float, agg: str) -> Dict[str, flo
 # Đồng thuận: Cohen (2 bên), Fleiss (≥3 người), NLI vs người
 # ---------------------------------------------------------------------------
 def cohen_kappa(a: Sequence, b: Sequence) -> float:
+    if len(a) != len(b):
+        raise ValueError(f"Hai danh sách nhãn phải có cùng độ dài ({len(a)} != {len(b)})")
     n = len(a)
     if n == 0:
         return 0.0
@@ -361,10 +394,17 @@ def fleiss_kappa(ratings: Sequence[Sequence]) -> float:
 HUMAN_TO_SUPPORTED = {1: 1, 2: 0, 3: 0, 4: 0}
 
 
-def agreement_with_humans(judged: List[Dict], human: Dict[Tuple[str, str], int]) -> Dict:
-    """human: {(qid, config): nhãn 1..6}. Bỏ các câu từ chối (nhãn 5/6 hoặc NLI thấy từ chối)."""
+def agreement_with_humans(judged: List[Dict], human: Dict[Tuple[str, str], int],
+                          exclude_gold_premise: bool = True) -> Dict:
+    """
+    human: {(qid, config): nhãn 1..6}. Bỏ các câu từ chối (nhãn 5/6 hoặc NLI thấy từ chối).
+    Mặc định bỏ qua các dòng có premise_source == "gold" (ví dụ S0 closed-book), vì ở S0 người gán
+    không được đưa ngữ cảnh (mọi câu đúng đều gán nhãn 2 = không căn cứ), trong khi NLI lại được đưa chunk vàng.
+    """
     y_h, y_n = [], []
     for j in judged:
+        if exclude_gold_premise and j.get("premise_source") == "gold":
+            continue
         lab = human.get((str(j["qid"]), j["config"]))
         if lab not in HUMAN_TO_SUPPORTED or j["refusal"]:
             continue
@@ -382,17 +422,26 @@ def _read_jsonl(p):
         return [json.loads(l) for l in f if l.strip()]
 
 
+def _read_many_jsonl(patterns: Optional[Sequence[str]]) -> List[Dict]:
+    if not patterns:
+        return []
+    rows: List[Dict] = []
+    for pat in patterns:
+        matched = sorted(glob.glob(pat))
+        for p in (matched if matched else [pat]):
+            rows.extend(_read_jsonl(p))
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="NLI judge cho câu trả lời RAG")
     sub = ap.add_subparsers(dest="cmd", required=True)
     j = sub.add_parser("judge")
-    j.add_argument("--gen", required=True)
+    j.add_argument("--gen", nargs="+", required=True, help="một hoặc nhiều file jsonl chứa câu trả lời sinh")
     j.add_argument("--chunks", required=True)
     j.add_argument("--out", required=True)
-    j.add_argument("--test", help="file câu hỏi (inputs/test.jsonl hoặc data/rag_test/*.jsonl); "
+    j.add_argument("--test", nargs="+", help="file câu hỏi (inputs/test.jsonl hoặc data/rag_test/*.jsonl); "
                    "dùng để ghép câu hỏi vào giả thuyết và chấm S0 với chunk gold")
-    j.add_argument("--question-mode", choices=list(QUESTION_MODES), default="short",
-                   help="ghép câu hỏi vào giả thuyết: none | short (mặc định) | always")
     j.add_argument("--wandb-project")
     c = sub.add_parser("calibrate")
     c.add_argument("--dev", required=True)
@@ -403,30 +452,36 @@ def main(argv=None):
     for p in (j, c, e):
         p.add_argument("--backend", choices=["hf", "lexical"], default="hf")
         p.add_argument("--model", default=DEFAULT_NLI_MODEL)
-    j.add_argument("--window-words", type=int, default=DEFAULT_WINDOW_WORDS,
-                   help="cắt chunk thành cửa sổ ~N từ để không vượt 512 token (0 = không cắt)")
+        p.add_argument("--window-words", type=int, default=DEFAULT_WINDOW_WORDS,
+                       help="cắt chunk thành cửa sổ ~N từ để không vượt 512 token (0 = không cắt)")
+        p.add_argument("--question-mode", choices=list(QUESTION_MODES), default="short",
+                       help="ghép câu hỏi vào giả thuyết: none | short (mặc định) | always")
     j.add_argument("--tau", type=float, default=0.5)
     j.add_argument("--agg", choices=["max", "concat", "both"], default="max")
     a = ap.parse_args(argv)
 
     nli = make_nli(a.backend, a.model)
     if a.cmd == "calibrate":
-        best, table = calibrate(nli, _read_jsonl(a.dev), [i / 20 for i in range(1, 20)])
+        best, table = calibrate(nli, _read_jsonl(a.dev), [i / 20 for i in range(1, 20)],
+                                window_words=a.window_words, question_mode=a.question_mode)
         for r in table:
             print(r)
         print("BEST:", best)
         return
     if a.cmd == "evaluate":
-        print(json.dumps(evaluate_fixed(nli, _read_jsonl(a.data), a.tau, a.agg), ensure_ascii=False, indent=2))
+        res_eval = evaluate_fixed(nli, _read_jsonl(a.data), a.tau, a.agg,
+                                  window_words=a.window_words, question_mode=a.question_mode)
+        print(json.dumps(res_eval, ensure_ascii=False, indent=2))
         return
     chunk_index = {(ch.get("chunk_id") or ch["id"]): ch for ch in _read_jsonl(a.chunks)}  # TV2 dùng khóa "id"
-    tests = _read_jsonl(a.test) if a.test else []
+    tests = _read_many_jsonl(a.test)
     _qid = lambda t: str(t.get("qid") or t["id"])            # inputs/test.jsonl dùng qid, repo dùng id
     gold_map = ({_qid(t): list(t.get("gold_chunk_ids") or t.get("gold_chunks") or []) for t in tests}
                 if tests else None)
     questions = {_qid(t): t["question"] for t in tests} or None
-    judged = judge_file(nli, _read_jsonl(a.gen), chunk_index, a.tau, a.agg, gold_map=gold_map,
+    judged = judge_file(nli, _read_many_jsonl(a.gen), chunk_index, a.tau, a.agg, gold_map=gold_map,
                         questions=questions, question_mode=a.question_mode, window_words=a.window_words)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         for r in judged:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

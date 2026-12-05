@@ -2,10 +2,6 @@
 numpy>=1.26
 torch>=2.2
 transformers>=4.40
-datasets>=2.19
-accelerate>=0.26
-tensorboard>=2.15
-tqdm>=4.66
 sentence-transformers>=3.0
 pytest
 
@@ -21,3 +17,6 @@ faiss-cpu>=1.8
 
 # Hình cho báo cáo
 matplotlib>=3.8
+
+# Demo (TV3)
+gradio>=4.0

@@ -185,7 +185,7 @@ def build_ui(reader, qa):
 
     with gr.Blocks(title="Hỏi đáp tiếng Việt – Extractive QA & RAG") as demo:
         gr.Markdown("# Hỏi đáp tiếng Việt: Extractive QA & RAG\n"
-                    "Đề tài 10 – Nhóm XX. Tab 1: trích đáp án từ đoạn văn. Tab 2: hỏi đáp quy chế có dẫn nguồn.")
+                    "Đề tài 10. Tab 1: trích đáp án từ đoạn văn. Tab 2: hỏi đáp quy chế có dẫn nguồn.")
         with gr.Tab("1. Extractive QA"):
             ctx = gr.Textbox(label="Đoạn văn", lines=8, value=EX_CONTEXT)
             q1 = gr.Textbox(label="Câu hỏi", value=EX_Q1[0])

@@ -5,6 +5,7 @@ Mỗi cột ghi rõ nguồn: "người" = nhãn thủ công (chỉ S0, S2, S3, 6
 """
 import glob
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -74,13 +75,13 @@ def main():
           "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     md += ["| " + " | ".join(r).replace("\\%", "%") + " |" for r in rows]
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
-    tex = ["\\begin{table*}[t]", "\\centering\\footnotesize",
+    tex = ["\\begin{table*}[!t]", "\\centering\\footnotesize",
            "\\caption{Bảng chính theo cấu hình. ``Người'' là nhãn thủ công (chỉ S0, S2, S3; 60 câu); ``máy'' là chỉ số tự động "
            "trên 124 câu. NLI chỉ tính câu trong kho vì S0 và S3 có ngữ cảnh rỗng ở câu ngoài kho.}",
            "\\label{tab:main}", "\\resizebox{\\textwidth}{!}{%", "\\begin{tabular}{@{}llccccc@{}}", "\\toprule",
            " & ".join(["Cấu hình", "Ngữ cảnh", "Ảo giác (người)", "NLI không căn cứ", "Từ chối đúng (ngoài kho)",
                        "Từ chối sai (trong kho)", "Token-F1"]) + " \\\\", "\\midrule"]
-    tex += [" & ".join(r).replace("—", "---") + " \\\\" for r in rows]
+    tex += [re.sub(r"(\d)\.(\d)", r"\1,\2", " & ".join(r)).replace("—", "---") + " \\\\" for r in rows]  # dấu phẩy thập phân
     tex += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}"]
     OUT_TEX.write_text("\n".join(tex) + "\n", encoding="utf-8")
     print("\n".join(md))

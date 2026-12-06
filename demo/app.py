@@ -13,7 +13,7 @@ Chạy (từ thư mục gốc repo):
                        --generator hf --retriever dense --share
 
 Ghi chú:
-- Ngưỡng null mặc định 0.3477 chọn trên validation (TV1), dùng chung với run_s6_extractive.py.
+- Ngưỡng null mặc định -0.8125 là ngưỡng chọn trên validation cho mô hình run1_xlmr_lr5e-5_ep4_len384 (README, TV1).
 - Tab 2 dùng đúng prompt v2 và đúng hàm nhận diện từ chối của pipeline đánh giá,
   nên hành vi trong demo giống cấu hình S1/S2.
 """
@@ -31,7 +31,8 @@ from rag.generation.generate import make_backend, read_jsonl  # noqa: E402
 from rag.generation.prompts import (  # noqa: E402
     REFUSAL_TEXT, build_messages, extract_citations, format_chunk_header, is_refusal)
 
-DEFAULT_NULL_THRESH = 0.3477
+DEFAULT_NULL_THRESH = -0.8125
+MOCK_NULL_THRESH = 0.3477  # chỉ dùng cho MockReader
 
 
 # --------------------------------------------------------------------------- Tab 1
@@ -81,6 +82,8 @@ class ExtractiveReader:
 class MockReader:
     """Chọn câu trùng âm tiết nhiều nhất với câu hỏi – chỉ để thử giao diện, KHÔNG phải mô hình thật."""
 
+    null_thresh = MOCK_NULL_THRESH
+
     def answer(self, question, context, null_thresh=None):
         import re
         qtok = set(re.findall(r"\w+", question.lower()))
@@ -89,7 +92,7 @@ class MockReader:
             s = len(qtok & set(re.findall(r"\w+", sent.lower()))) / max(1, len(qtok))
             if s > best_s:
                 best, best_s = sent.strip(), s
-        thr = DEFAULT_NULL_THRESH if null_thresh is None else null_thresh
+        thr = MOCK_NULL_THRESH if null_thresh is None else null_thresh   # điểm giả lập có thang khác mô hình thật
         diff = round(1.0 - 2 * best_s, 4)  # giả lập: trùng nhiều -> diff thấp
         return {"answer": best if diff <= thr else "", "best_span": best, "null_score_diff": diff,
                 "threshold": thr, "nbest": []}
@@ -186,7 +189,7 @@ def build_ui(reader, qa):
         with gr.Tab("1. Extractive QA"):
             ctx = gr.Textbox(label="Đoạn văn", lines=8, value=EX_CONTEXT)
             q1 = gr.Textbox(label="Câu hỏi", value=EX_Q1[0])
-            thr = gr.Slider(-3, 3, value=DEFAULT_NULL_THRESH, step=0.01,
+            thr = gr.Slider(-3, 3, value=getattr(reader, "null_thresh", DEFAULT_NULL_THRESH), step=0.01,
                             label="Ngưỡng null (cao hơn ⇒ ít từ chối hơn)")
             b1 = gr.Button("Trả lời", variant="primary")
             out1 = gr.Markdown()

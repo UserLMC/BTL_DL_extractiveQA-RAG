@@ -29,12 +29,15 @@ qa/
   preprocess.py, postprocess.py, qa_metrics.py, train.py, error_analysis.py
   test/                        # unit test tiền xử lý, hậu xử lý và EM/F1
 rag/
-  corpus/      download.py, parse_pdf.py, chunk.py
-  retrieval/   text.py, bm25.py, dense.py, gold.py, eval_retrieval.py, export_topk.py
-  hallucination/  annotation.py (bảng gán nhãn ảo giác, đọc nhãn)
-scripts/       table.py, run_s6_extractive.py, retrieval_tables.py, retrieval_errors.py, hallucination_breakdown.py, plot_figures.py
-results/       qa/ (run/, error_report.json, qa_examples.md, TABLES.md), retrieval/, rag/, hallucination/, figures/
-tests/
+  corpus/         download.py, parse_pdf.py, chunk.py
+  retrieval/      text.py, bm25.py, dense.py, gold.py, eval_retrieval.py, export_topk.py
+  generation/     prompts.py, generate.py
+  hallucination/  annotate_guideline.md, annotation.py, nli_judge.py, analyze.py
+demo/             app.py (Gradio 2 tab: Extractive QA & Hỏi đáp quy chế)
+scripts/          table.py, run_s6_extractive.py, retrieval_tables.py, retrieval_errors.py, hallucination_breakdown.py, main_table.py, nli_vs_human.py, plot_figures.py
+results/          qa/ (run/, error_report.json, qa_examples.md, TABLES.md), retrieval/, rag/, hallucination/, figures/
+report/           tv2_retrieval.tex, tv2_refs.bib, tv3_hallucination.tex, demo_figure.tex
+tests/            test_retrieval.py, test_hallucination.py, test_nli_judge.py, test_rag_tv3.py
 ```
 
 ## RAG – Kho tài liệu (TV2)
@@ -155,9 +158,36 @@ python scripts/table.py
   - Reader S6 trên bộ 124 câu RAG quy chế: **Dense** đạt Overall Token-F1 `35.32`, từ chối đúng câu ngoài kho **90.62%**; **BM25** đạt Overall Token-F1 `36.61`, từ chối đúng câu ngoài kho **93.75%**.
 - **Trọng số mô hình (`best_model/`)**: không đưa lên Git; lưu ngoài tại(https://drive.google.com/drive/folders/1hSrIT3I4ZPnIIMsA_RrOnXZWVoM7utE7?usp=sharing).
 
-## Sinh câu trả lời & đánh giá ảo giác (TV3)
+## Sinh câu trả lời, đánh giá ảo giác & Demo (TV3)
 
-*(TV3 bổ sung)*
+- **Mô hình sinh**: `Qwen/Qwen2.5-7B-Instruct` lượng tử hóa 4-bit NF4 (`bitsandbytes`), giải mã greedy (`do_sample=False`, `max_new_tokens=200`) để tái lập được kết quả.
+- **Prompt (`rag/generation/prompts.py`)**: `v2` (chỉ dựa trên ngữ cảnh, trích dẫn `[1]`, `[2]`, từ chối bằng câu cố định *"Không tìm thấy thông tin trong tài liệu"*) cho `S0–S4`; `v1` (không lệnh từ chối, không bắt trích dẫn) cho `S5`.
+- **Ma trận 7 cấu hình (`S0–S6`)**: `S0` (closed-book), `S1` (BM25 top-3), `S2` (Dense `e5-base` top-3), `S3` (Oracle chunk vàng), `S4` (Dense top-5), `S5` (Dense top-3 + prompt v1), `S6` (Dense top-3 + XLM-R extractive reader).
+- **Chấm ảo giác tự động (`rag/hallucination/nli_judge.py`, phần tự cài)**: tách câu trả lời thành từng câu, ghép câu hỏi vào giả thuyết với câu ngắn (`--question-mode short`), cắt chunk thành cửa sổ 110 từ, chấm entailment bằng `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` ở ngưỡng $\tau = 0.2$ (`agg=max`).
+
+```bash
+# 1. Chuẩn bị file đầu vào (nếu chạy trên Kaggle/Colab độc lập)
+python scripts/tv3_prepare_inputs.py
+
+# 2. Sinh câu trả lời cho S0–S5 (cần GPU, dùng retrieval dùng chung của TV2)
+python -m rag.generation.generate --test outputs/rag_inputs/test.jsonl --chunks data/corpus/chunks.jsonl --retrieval results/retrieval/retrieval_top10.jsonl --out results/rag/generations.jsonl --backend hf
+
+# 3. Chấm tự động bằng NLI judge (S0–S5 + S6)
+python -m rag.hallucination.nli_judge judge --gen results/rag/generations.jsonl results/rag/s6_dense_k3.jsonl --chunks data/corpus/chunks.jsonl --test data/rag_test/*.jsonl --out results/hallucination/nli_all_S0_S6.jsonl --backend hf --tau 0.2 --agg max --question-mode short --window-words 110
+
+# 4. Tái tạo bảng chính ảo giác (S0–S6) & bảng đối chiếu NLI vs nhãn người
+python scripts/main_table.py          # -> results/hallucination/MAIN_TABLE.md, MAIN_TABLE.tex
+python scripts/nli_vs_human.py        # -> results/hallucination/NLI_VS_HUMAN.md
+
+# 5. Chạy Demo Gradio 2 tab (Extractive QA + Hỏi đáp quy chế)
+python demo/app.py --mock             # chế độ kiểm tra giao diện nhanh, không cần GPU
+python demo/app.py --reader_dir <path_to_best_model> --generator hf --retriever dense --share
+```
+
+- **Kết quả chính** (chi tiết xem [results/hallucination/MAIN_TABLE.md](results/hallucination/MAIN_TABLE.md), [results/hallucination/NLI_VS_HUMAN.md](results/hallucination/NLI_VS_HUMAN.md), [results/hallucination/BREAKDOWN.md](results/hallucination/BREAKDOWN.md)):
+  - Tỉ lệ ảo giác (nhãn người, $n=60$): giảm từ **56.7%** (`S0` closed-book) xuống **11.7%** (`S2` Dense top-3) và **10.0%** (`S3` Oracle); với `S2`, khi retriever hit chỉ ảo giác **8.3%** (3/36), khi miss lên tới **44.4%** (4/9).
+  - Khả năng từ chối câu ngoài kho ($n=32$): `S2`/`S4` đạt **96.9%**, `S1` đạt **93.8%**, `S5` (bỏ lệnh từ chối) tụt xuống **0.0%**.
+  - Đối chiếu NLI judge với nhãn người (135 câu không từ chối có nhãn 1–4): ở $\tau = 0.2$, Accuracy **0.733**, Cohen $\kappa = 0.333$ (Precision 0.739, Recall 0.362); ở $\tau = 0.5$, $\kappa = 0.411$ (Recall 0.660).
 
 ## Kiểm thử
 

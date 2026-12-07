@@ -72,7 +72,7 @@ class ExtractiveReader:
                              attention_mask=enc["attention_mask"].to(self.device))
         raw = (out.start_logits.cpu().numpy(), out.end_logits.cpu().numpy())
         preds, diffs, nbest = postprocess_qa_predictions(
-            [{"id": "x", "context": c}], feats, raw, n_best_size=20, max_answer_length=50)
+            [{"id": "x", "context": c}], feats, raw, n_best_size=20, max_answer_length=80)
         diff = float(diffs.get("x", float("inf")))
         final = apply_null_threshold(preds, {"x": diff}, thr)["x"]
         return {"answer": final, "best_span": preds.get("x", ""), "null_score_diff": diff,

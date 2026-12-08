@@ -1,4 +1,59 @@
-% Tài liệu tham khảo cho phần TV2 (truy hồi). Kiểm tra lại số trang/nhà xuất bản trước khi nộp.
+% Tài liệu tham khảo chung (đã rà soát tác giả, hội nghị/tạp chí, số trang và năm).
+% Lưu ý: dùng với gói natbib/acl (\citet cho trích dẫn chủ ngữ, \citep cho trích dẫn trong ngoặc).
+
+% =====================================================================
+% 1. Extractive QA & Mô hình ngôn ngữ tiền huấn luyện (TV1)
+% =====================================================================
+
+@inproceedings{rajpurkar2018squad2,
+  title     = {Know What You Don't Know: Unanswerable Questions for {SQ}u{AD}},
+  author    = {Rajpurkar, Pranav and Jia, Robin and Liang, Percy},
+  booktitle = {Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)},
+  pages     = {784--789},
+  year      = {2018},
+  publisher = {Association for Computational Linguistics}
+}
+
+@inproceedings{nguyen2020viquad,
+  title     = {A {V}ietnamese Dataset for Evaluating Machine Reading Comprehension},
+  author    = {Nguyen, Kiet Van and Nguyen, Duc-Vu and Nguyen, Anh Gia-Tuan and Nguyen, Ngan Luu-Thuy},
+  booktitle = {Proceedings of the 28th International Conference on Computational Linguistics (COLING)},
+  pages     = {2595--2605},
+  year      = {2020},
+  publisher = {International Committee on Computational Linguistics}
+}
+
+@article{nguyen2022vimrc,
+  title   = {{VLSP} 2021-{ViMRC} Challenge: {V}ietnamese Machine Reading Comprehension},
+  author  = {Nguyen, Kiet Van and Tran, Quoc Son and Nguyen, Thanh Luan and Huynh, Van Tin and Luu, Thanh Son and Nguyen, Luu Thuy Ngan},
+  journal = {VNU Journal of Science: Computer Science and Communication Engineering},
+  volume  = {38},
+  number  = {2},
+  year    = {2022},
+  doi     = {10.25073/2588-1086/vnucsce.340}
+}
+
+@inproceedings{conneau2020xlmr,
+  title     = {Unsupervised Cross-lingual Representation Learning at Scale},
+  author    = {Conneau, Alexis and Khandelwal, Kartikay and Goyal, Naman and Chaudhary, Vishrav and Wenzek, Guillaume and Guzm{\'a}n, Francisco and Grave, Edouard and Ott, Myle and Zettlemoyer, Luke and Stoyanov, Veselin},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {8440--8451},
+  year      = {2020},
+  publisher = {Association for Computational Linguistics}
+}
+
+@inproceedings{nguyen2020phobert,
+  title     = {{PhoBERT}: Pre-trained Language Models for {V}ietnamese},
+  author    = {Nguyen, Dat Quoc and Nguyen, Anh Tuan},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},
+  pages     = {1037--1042},
+  year      = {2020},
+  publisher = {Association for Computational Linguistics}
+}
+
+% =====================================================================
+% 2. Truy hồi thông tin & RAG (TV2)
+% =====================================================================
 
 @article{robertson2009bm25,
   title   = {The Probabilistic Relevance Framework: {BM25} and Beyond},
@@ -15,7 +70,8 @@
   author    = {Reimers, Nils and Gurevych, Iryna},
   booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
   pages     = {3982--3992},
-  year      = {2019}
+  year      = {2019},
+  publisher = {Association for Computational Linguistics}
 }
 
 @inproceedings{karpukhin2020dpr,
@@ -23,7 +79,8 @@
   author    = {Karpukhin, Vladimir and Oguz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau},
   booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
   pages     = {6769--6781},
-  year      = {2020}
+  year      = {2020},
+  publisher = {Association for Computational Linguistics}
 }
 
 @article{wang2022e5,
@@ -33,16 +90,8 @@
   year    = {2022}
 }
 
-@inproceedings{nguyen2020phobert,
-  title     = {{PhoBERT}: Pre-trained language models for {V}ietnamese},
-  author    = {Nguyen, Dat Quoc and Nguyen, Anh Tuan},
-  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},
-  pages     = {1037--1042},
-  year      = {2020}
-}
-
 @article{johnson2019faiss,
-  title   = {Billion-scale similarity search with {GPU}s},
+  title   = {Billion-Scale Similarity Search with {GPU}s},
   author  = {Johnson, Jeff and Douze, Matthijs and J{\'e}gou, Herv{\'e}},
   journal = {IEEE Transactions on Big Data},
   volume  = {7},
@@ -54,8 +103,87 @@
 @inproceedings{lewis2020rag,
   title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
   author    = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
-  booktitle = {Advances in Neural Information Processing Systems},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   volume    = {33},
   pages     = {9459--9474},
   year      = {2020}
+}
+
+% =====================================================================
+% 3. LLM, Lượng tử hóa, NLI & Đánh giá ảo giác (TV3)
+% =====================================================================
+
+@article{qwen2024qwen25,
+  title   = {Qwen2.5 Technical Report},
+  author  = {{Qwen Team} and Yang, An and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and Li, Chengyuan and Liu, Dayiheng and Huang, Fei and others},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024}
+}
+
+@inproceedings{dettmers2023qlora,
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLM}s},
+  author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {36},
+  pages     = {10088--10115},
+  year      = {2023}
+}
+
+@article{ji2023hallucination,
+  title   = {Survey of Hallucination in Natural Language Generation},
+  author  = {Ji, Ziwei and Lee, Nayeon and Frieske, Rita and Yu, Tiezheng and Su, Dan and Xu, Yan and Ishii, Etsuko and Bang, Yejin and Madotto, Andrea and Fung, Pascale},
+  journal = {ACM Computing Surveys},
+  volume  = {55},
+  number  = {12},
+  pages   = {1--38},
+  year    = {2023},
+  doi     = {10.1145/3571730}
+}
+
+@inproceedings{min2023factscore,
+  title     = {{FActScore}: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation},
+  author    = {Min, Sewon and Krishna, Kalpesh and Lyu, Xinxi and Lewis, Mike and Yih, Wen-tau and Koh, Pang Wei and Iyyer, Mohit and Zettlemoyer, Luke and Hajishirzi, Hannaneh},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {12076--12100},
+  year      = {2023},
+  publisher = {Association for Computational Linguistics}
+}
+
+@inproceedings{es2024ragas,
+  title     = {{RAGAs}: Automated Evaluation of Retrieval Augmented Generation},
+  author    = {Es, Shahul and James, Jithin and Espinosa Anke, Luis and Schockaert, Steven},
+  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
+  pages     = {150--158},
+  year      = {2024},
+  publisher = {Association for Computational Linguistics}
+}
+
+@inproceedings{conneau2018xnli,
+  title     = {{XNLI}: Evaluating Cross-lingual Sentence Representations},
+  author    = {Conneau, Alexis and Rinott, Ruty and Lample, Guillaume and Williams, Adina and Bowman, Samuel R. and Schwenk, Holger and Stoyanov, Veselin},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {2475--2485},
+  year      = {2018},
+  publisher = {Association for Computational Linguistics}
+}
+
+@article{laurer2024less,
+  title   = {Less Annotating, More Classifying: Addressing the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and {BERT}-{NLI}},
+  author  = {Laurer, Moritz and van Atteveldt, Wouter and Casas, Andreu and Welbers, Kasper},
+  journal = {Political Analysis},
+  volume  = {32},
+  number  = {1},
+  pages   = {84--100},
+  year    = {2024},
+  publisher = {Cambridge University Press}
+}
+
+@article{fleiss1971kappa,
+  title   = {Measuring Nominal Scale Agreement Among Many Raters},
+  author  = {Fleiss, Joseph L.},
+  journal = {Psychological Bulletin},
+  volume  = {76},
+  number  = {5},
+  pages   = {378--382},
+  year    = {1971}
 }

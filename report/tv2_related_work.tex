@@ -1,0 +1,17 @@
+% =====================================================================
+% NHÁP – Phần TV2: Công trình liên quan (Related Work, dán vào Overleaf)
+% Tài liệu tham khảo: report/tv2_refs.bib
+% Lưu ý: chỉ trích dẫn các công trình cốt lõi nhóm đã đọc / sử dụng trực tiếp.
+% =====================================================================
+
+\section{Công trình liên quan}
+\label{sec:related}
+
+\paragraph{Hỏi đáp trích xuất tiếng Việt.}
+Bài toán hỏi đáp trích xuất (Extractive QA) kèm câu hỏi không có đáp án được chuẩn hoá từ SQuAD~2.0 \citep{rajpurkar2018squad2}, đòi hỏi mô hình vừa định vị chính xác đoạn trả lời vừa biết từ chối khi ngữ cảnh thiếu thông tin. Với tiếng Việt, \citet{nguyen2020viquad} xây dựng bộ dữ liệu UIT-ViQuAD trên văn bản Wikipedia và sau đó mở rộng sang phiên bản UIT-ViQuAD~2.0 bổ sung câu hỏi không trả lời được trong khuôn khổ VLSP~2021 \citep{nguyen2022vimrc}. Các mô hình Transformer tiền huấn luyện là nền tảng chủ đạo cho tác vụ này: XLM-RoBERTa \citep{conneau2020xlmr} sử dụng bộ tách subword đa ngữ hỗ trợ trực tiếp ánh xạ vị trí ký tự (offset mapping) và ngữ cảnh dài tới 512 token, trong khi PhoBERT \citep{nguyen2020phobert} tối ưu riêng cho tiếng Việt nhưng yêu cầu tách từ trước và giới hạn 256 token. Chúng tôi chọn XLM-RoBERTa làm backbone chính để thiết lập quy trình cửa sổ trượt, hậu xử lý $n$-best và quét ngưỡng từ chối trên tập validation.
+
+\paragraph{Truy hồi thông tin và sinh tăng cường truy hồi (RAG).}
+Để hỏi đáp trên kho tài liệu chuyên biệt vượt ngoài tri thức tham số của mô hình, \citet{lewis2020rag} đề xuất kiến trúc Retrieval-Augmented Generation (RAG) ghép bộ truy hồi với mô hình sinh. Ở khâu truy hồi, phương pháp từ vựng Okapi BM25 \citep{robertson2009bm25} vẫn là đường cơ sở mạnh khi câu hỏi chứa thuật ngữ hoặc mã hiệu chính xác, trong khi truy hồi dày đặc (dense retrieval) dùng kiến trúc bi-encoder \citep{reimers2019sbert,karpukhin2020dpr} biểu diễn câu hỏi và đoạn văn trong cùng không gian vector và tìm kiếm nhanh bằng FAISS \citep{johnson2019faiss}. Các bộ mã hoá đa ngữ huấn luyện tương phản như multilingual-E5 \citep{wang2022e5} cùng các bi-encoder tiếng Việt dựa trên PhoBERT cho phép so sánh trực tiếp hiệu quả truy hồi ngữ nghĩa với BM25 trên văn bản quy chế tiếng Việt. Ở khâu sinh, các LLM mã nguồn mở như Qwen2.5 \citep{qwen2024qwen25} kết hợp lượng tử hoá 4-bit NF4 \citep{dettmers2023qlora} giúp triển khai thực nghiệm trên phần cứng GPU phổ thông.
+
+\paragraph{Đánh giá ảo giác trong RAG.}
+\citet{ji2023hallucination} phân biệt hai dạng ảo giác chính: không trung thực với ngữ cảnh nguồn (\emph{faithfulness}) và sai lệch thực tế (\emph{factuality}); trong RAG trên văn bản quy chế, tiêu chí cốt lõi là câu trả lời phải bám chặt đoạn được truy hồi và từ chối khi tài liệu không đề cập. Để tự động hoá đánh giá, FActScore \citep{min2023factscore} tách văn bản sinh thành các mệnh đề nguyên tử để kiểm chứng, còn RAGAS \citep{es2024ragas} dùng LLM làm bộ chấm độ trung thực không cần đáp án chuẩn. Một hướng gọn nhẹ và tái lập hơn là dựa trên suy luận ngôn ngữ tự nhiên (NLI) đa ngữ được huấn luyện trên XNLI \citep{conneau2018xnli} và tập dữ liệu NLI quy mô lớn \citep{laurer2024less}. Khác với các đánh giá chỉ dừng ở chỉ số tự động, chúng tôi thiết kế thực nghiệm có kiểm soát qua bảy cấu hình (S0--S6), gán nhãn thủ công ẩn cấu hình trên bộ quy chế đại học tiếng Việt (đo đồng thuận bằng hệ số Fleiss $\kappa$ \citep{fleiss1971kappa}) và đối chiếu trực tiếp độ khớp giữa bộ chấm NLI tự cài với nhãn người.

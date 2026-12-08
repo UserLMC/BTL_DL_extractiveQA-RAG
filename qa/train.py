@@ -41,12 +41,6 @@ def load_jsonl(path: str) -> List[Dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def _ddp_barrier() -> None:
-    """Đồng bộ các process khi chạy đa GPU DDP (no-op trên 1 GPU / DataParallel)."""
-    if torch.distributed.is_available() and torch.distributed.is_initialized():
-        torch.distributed.barrier()
-
-
 def predict_logits(
     model, dataset: ViQuADDataset, batch_size: int = 32
 ) -> Tuple[np.ndarray, np.ndarray, Optional[float]]:
@@ -55,10 +49,9 @@ def predict_logits(
     - Hỗ trợ cả `token_type_ids` (mBERT, ELECTRA, DeBERTa...).
     - Nếu dataset có `start_positions`/`end_positions`, tính kèm luôn `avg_loss`.
     """
-    unwrapped = model.module if hasattr(model, "module") else model
-    was_training = unwrapped.training
-    device = next(unwrapped.parameters()).device
-    unwrapped.eval()
+    was_training = model.training
+    device = next(model.parameters()).device
+    model.eval()
 
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
     starts, ends = [], []
@@ -77,7 +70,7 @@ def predict_logits(
                 model_inputs["end_positions"] = batch["end_positions"].to(device)
 
             with torch.amp.autocast(device_type="cuda", enabled=(device.type == "cuda")):
-                out = unwrapped(**model_inputs)
+                out = model(**model_inputs)
 
             starts.append(out.start_logits.float().cpu().numpy())
             ends.append(out.end_logits.float().cpu().numpy())
@@ -87,7 +80,7 @@ def predict_logits(
                 n_samples += bs
 
     if was_training:
-        unwrapped.train()
+        model.train()
 
     avg_loss = round(loss_sum / n_samples, 4) if n_samples > 0 else None
     return np.concatenate(starts, axis=0), np.concatenate(ends, axis=0), avg_loss
@@ -113,59 +106,58 @@ class SaveBestByValF1Callback(TrainerCallback):
         self.history: List[Dict] = []
 
     def on_epoch_end(self, args, state, control, model=None, **kwargs):
-        _ddp_barrier()
-        if state.is_world_process_zero and model is not None:
-            start_l, end_l, eval_loss = predict_logits(
-                model, self.val_dataset, batch_size=self.args.batch_size * 2
-            )
-            preds, diffs, _ = postprocess_qa_predictions(
-                self.val_samples, self.val_features, (start_l, end_l),
-                n_best_size=self.args.n_best_size,
-                max_answer_length=self.args.max_answer_length,
-            )
-            best_th, _ = find_best_null_threshold(self.val_samples, preds, diffs)
-            val_m = evaluate_qa(self.val_samples, preds, diffs, null_threshold=best_th)
+        if model is None:
+            return control
 
-            epoch = round(float(state.epoch or 0.0), 2)
-            step = int(state.global_step)
-            is_best = val_m["F1"] > self.best_f1
-            print(
-                f"\n[Epoch {epoch:.1f}] eval_loss={eval_loss} | "
-                f"Val EM={val_m['EM']:.2f} | Val F1={val_m['F1']:.2f} | "
-                f"HasAns_F1={val_m.get('HasAns_F1', 0):.2f} | NoAns_EM={val_m.get('NoAns_EM', 0):.2f} | "
-                f"tau={best_th:+.4f}" + (" *BEST*" if is_best else "")
-            )
+        start_l, end_l, eval_loss = predict_logits(
+            model, self.val_dataset, batch_size=self.args.batch_size * 2
+        )
+        preds, diffs, _ = postprocess_qa_predictions(
+            self.val_samples, self.val_features, (start_l, end_l),
+            n_best_size=self.args.n_best_size,
+            max_answer_length=self.args.max_answer_length,
+        )
+        best_th, _ = find_best_null_threshold(self.val_samples, preds, diffs)
+        val_m = evaluate_qa(self.val_samples, preds, diffs, null_threshold=best_th)
 
-            # Ghi trực tiếp eval_loss & các chỉ số Val QA lên TensorBoard
-            writer = SummaryWriter(log_dir=self.tb_dir)
-            if eval_loss is not None:
-                writer.add_scalar("val/eval_loss", eval_loss, step)
-            for key in ("EM", "F1", "HasAns_F1", "NoAns_EM"):
-                if key in val_m:
-                    writer.add_scalar(f"val/{key}", val_m[key], step)
-            writer.add_scalar("val/tau", float(best_th), step)
-            writer.close()
+        epoch = round(float(state.epoch or 0.0), 2)
+        step = int(state.global_step)
+        is_best = val_m["F1"] > self.best_f1
+        print(
+            f"\n[Epoch {epoch:.1f}] eval_loss={eval_loss} | "
+            f"Val EM={val_m['EM']:.2f} | Val F1={val_m['F1']:.2f} | "
+            f"HasAns_F1={val_m.get('HasAns_F1', 0):.2f} | NoAns_EM={val_m.get('NoAns_EM', 0):.2f} | "
+            f"tau={best_th:+.4f}" + (" *BEST*" if is_best else "")
+        )
 
-            self.history.append({
-                "epoch": epoch,
-                "global_step": step,
-                "eval_loss": eval_loss,
-                "best_null_threshold": round(best_th, 6),
-                "val_metrics_tuned": val_m,
-            })
-            with open(self.history_path, "w", encoding="utf-8") as f:
-                json.dump(self.history, f, ensure_ascii=False, indent=2)
+        # Ghi trực tiếp eval_loss & các chỉ số Val QA lên TensorBoard
+        writer = SummaryWriter(log_dir=self.tb_dir)
+        if eval_loss is not None:
+            writer.add_scalar("val/eval_loss", eval_loss, step)
+        for key in ("EM", "F1", "HasAns_F1", "NoAns_EM"):
+            if key in val_m:
+                writer.add_scalar(f"val/{key}", val_m[key], step)
+        writer.add_scalar("val/tau", float(best_th), step)
+        writer.close()
 
-            if is_best:
-                self.best_f1 = val_m["F1"]
-                self.best_epoch = epoch
-                unwrapped = model.module if hasattr(model, "module") else model
-                os.makedirs(self.best_model_dir, exist_ok=True)
-                unwrapped.save_pretrained(self.best_model_dir)
-                self.tokenizer.save_pretrained(self.best_model_dir)
-                print(f"[INFO] Đã lưu best_model (Val F1={self.best_f1:.2f}) -> {self.best_model_dir}")
+        self.history.append({
+            "epoch": epoch,
+            "global_step": step,
+            "eval_loss": eval_loss,
+            "best_null_threshold": round(best_th, 6),
+            "val_metrics_tuned": val_m,
+        })
+        with open(self.history_path, "w", encoding="utf-8") as f:
+            json.dump(self.history, f, ensure_ascii=False, indent=2)
 
-        _ddp_barrier()
+        if is_best:
+            self.best_f1 = val_m["F1"]
+            self.best_epoch = epoch
+            os.makedirs(self.best_model_dir, exist_ok=True)
+            model.save_pretrained(self.best_model_dir)
+            self.tokenizer.save_pretrained(self.best_model_dir)
+            print(f"[INFO] Đã lưu best_model (Val F1={self.best_f1:.2f}) -> {self.best_model_dir}")
+
         return control
 
 
@@ -310,8 +302,7 @@ def main():
         if "warmup_ratio" in ta_params:
             ta_kwargs["warmup_ratio"] = args.warmup_ratio
         elif args.warmup_ratio > 0:
-            n_gpu = max(1, torch.cuda.device_count()) if torch.cuda.is_available() else 1
-            total_steps = math.ceil(len(train_ds) / (args.batch_size * args.grad_accum * n_gpu)) * args.epochs
+            total_steps = math.ceil(len(train_ds) / (args.batch_size * args.grad_accum)) * args.epochs
             ta_kwargs["warmup_steps"] = max(1, round(args.warmup_ratio * total_steps))
 
         trainer = Trainer(
@@ -322,11 +313,6 @@ def main():
         )
         train_result = trainer.train()
         global_step = int(train_result.global_step)
-        _ddp_barrier()
-
-        # Chỉ rank 0 thực hiện đánh giá cuối cùng và ghi file kết quả
-        if int(os.environ.get("RANK", "0")) != 0:
-            return
 
         if callback.best_f1 < 0:
             trainer.save_model(best_model_dir)
